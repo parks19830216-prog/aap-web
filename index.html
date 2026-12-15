@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AAP" />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230F172A'/%3E%3Ctext x='256' y='295' font-family='Arial,sans-serif' font-weight='900' font-size='170' fill='%2338BDF8' text-anchor='middle'%3EAAP%3C/text%3E%3C/svg%3E" />
+  <title>AAP Smart Factory</title>
+  <!-- Barcode Scanner Library (works on iOS Safari over HTTPS) -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --text-sub: #475569;
+      --primary: #1E293B;
+      --primary-text: #FFFFFF;
+      --accent: #0284C7;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --warning: #D97706;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(var(--safe-bottom) + 20px);
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      background: var(--primary);
+      color: #38BDF8;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .screen-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Segmented Bars */
+    .seg-bar {
+      display: flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Admin Status Pill */
+    .admin-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-admin {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .badge-open {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    /* Home Grid (2x4) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .menu-card:active {
+      transform: scale(0.97);
+      border-color: var(--primary);
+    }
+
+    .menu-icon {
+      font-size: 34px;
+      margin: 8px 0 6px;
+      line-height: 1;
+    }
+
+    .menu-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .menu-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+
+    /* Home Shuffle Deck */
+    .deck-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .deck-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      width: 100%;
+      padding: 8px 18% 14px;
+      scrollbar-width: none;
+    }
+
+    .deck-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .deck-card {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+    }
+
+    .deck-card .menu-icon {
+      font-size: 56px;
+      margin: 14px 0 10px;
+    }
+
+    .deck-card .menu-title {
+      font-size: 19px;
+    }
+
+    .deck-card .menu-desc {
+      font-size: 13px;
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .deck-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 4px;
+      background: #CBD5E1;
+      transition: all 0.2s;
+    }
+
+    .deck-dot.active {
+      width: 20px;
+      background: var(--primary);
+    }
+
+    /* Module Card & Form Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="password"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      height: 42px;
+      padding: 0 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .readonly-box {
+      min-height: 42px;
+      padding: 9px 10px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      height: 36px;
+      font-size: 13px;
+      padding: 0 12px;
+      width: auto;
+    }
+
+    /* Camera Scanner & Photo Preview */
+    .scanner-box {
+      width: 100%;
+      min-height: 190px;
+      background: #0F172A;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .scanner-box video {
+      width: 100% !important;
+      height: auto !important;
+      object-fit: cover;
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      background: #E2E8F0;
+      border-radius: 10px;
+      border: 1px dashed #94A3B8;
+      margin-bottom: 10px;
+    }
+
+    .status-bar {
+      background: #E2E8F0;
+      color: #1E293B;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* PDF Viewer */
+    .pdf-frame {
+      width: 100%;
+      height: 62vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 460px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .text-red { color: var(--danger) !important; }
+    .text-orange { color: var(--warning) !important; }
+    .text-green { color: var(--success) !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="brand-box">
+        <div class="brand-logo">AAP</div>
+        <div class="screen-title" id="headerTitle">Smart Factory</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnHelp" title="Guide">?</button>
+        <button class="icon-btn hidden" id="btnHome" title="Home">🏠</button>
+      </div>
+    </div>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="viewHome">
+      <!-- Language Switcher -->
+      <div class="seg-bar">
+        <button class="seg-btn" id="btnLangEn">ENGLISH</button>
+        <button class="seg-btn" id="btnLangRu">РУССКИЙ</button>
+      </div>
+
+      <!-- Layout Switcher -->
+      <div class="seg-bar">
+        <button class="seg-btn" id="btnModeGrid">GRID (2×4)</button>
+        <button class="seg-btn" id="btnModeDeck">SHUFFLE</button>
+      </div>
+
+      <!-- Admin Status Bar -->
+      <div class="admin-pill">
+        <span id="tvAdminStatus">Guest Mode</span>
+        <button class="btn btn-outline btn-sm" id="btnQuickAdmin">Admin</button>
+      </div>
+
+      <!-- Grid Container -->
+      <div id="homeGridContainer" class="menu-grid"></div>
+
+      <!-- Shuffle Deck Container -->
+      <div id="homeDeckContainer" class="deck-wrapper hidden">
+        <div id="deckTrack" class="deck-track"></div>
+        <div id="deckDots" class="deck-dots"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 1. PRODUCTION VIEW ==================== -->
+    <div id="viewProduction" class="hidden">
+      <div class="seg-bar">
+        <button class="seg-btn active" id="tabProdPlan">Plan</button>
+        <button class="seg-btn" id="tabProdActual">Actual</button>
+        <button class="seg-btn" id="tabProdProgress">Progress</button>
+      </div>
+
+      <!-- Plan Sub-view -->
+      <div id="secProdPlan" class="card">
+        <div class="form-row">
+          <label class="field-label" data-en="Date" data-ru="Дата">Date</label>
+          <input type="date" id="prodPlanDate" />
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Process" data-ru="Процесс">Process</label>
+          <select id="prodPlanProcess">
+            <option value="Sewing">Sewing</option>
+            <option value="Cutting">Cutting</option>
+          </select>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <select id="prodPlanModel"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Division" data-ru="Раздел">Division</label>
+            <select id="prodPlanDiv"></select>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Plan Qty" data-ru="План кол-во">Plan Qty</label>
+            <input type="number" id="prodPlanQty" min="1" placeholder="0" />
+          </div>
+          <div>
+            <label class="field-label" data-en="Remarks" data-ru="Примечание">Remarks</label>
+            <input type="text" id="prodPlanRemarks" />
+          </div>
+        </div>
+        <div id="tvPlanHint" style="font-size:12px; color:#475569; margin-bottom:10px;"></div>
+        <button class="btn btn-primary" id="btnSavePlan">Save Plan</button>
+      </div>
+
+      <!-- Actual Sub-view -->
+      <div id="secProdActual" class="card hidden">
+        <div class="form-row">
+          <label class="field-label" data-en="Date" data-ru="Дата">Date</label>
+          <input type="date" id="prodActualDate" />
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Process" data-ru="Процесс">Process</label>
+          <select id="prodActualProcess">
+            <option value="Sewing">Sewing</option>
+            <option value="Cutting">Cutting</option>
+          </select>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <select id="prodActualModel"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Division" data-ru="Раздел">Division</label>
+            <select id="prodActualDiv"></select>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Actual Qty" data-ru="Факт кол-во">Actual Qty</label>
+            <input type="number" id="prodActualQty" min="1" placeholder="0" />
+          </div>
+          <div>
+            <label class="field-label" data-en="Remarks" data-ru="Примечание">Remarks</label>
+            <input type="text" id="prodActualRemarks" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnSaveActual">Save Actual</button>
+      </div>
+
+      <!-- Progress Sub-view -->
+      <div id="secProdProgress" class="hidden">
+        <div class="seg-bar">
+          <button class="seg-btn active" data-period="0">All</button>
+          <button class="seg-btn" data-period="1">Today</button>
+          <button class="seg-btn" data-period="2">Week</button>
+          <button class="seg-btn" data-period="3">Month</button>
+        </div>
+        <div class="card">
+          <div class="form-row-2col" style="margin-bottom:0;">
+            <select id="prodProgProcess">
+              <option value="">All Processes</option>
+              <option value="Sewing">Sewing</option>
+              <option value="Cutting">Cutting</option>
+            </select>
+            <select id="prodProgModel">
+              <option value="">All Models</option>
+            </select>
+          </div>
+        </div>
+        <div id="prodProgressList"></div>
+      </div>
+
+      <button class="btn btn-outline" id="btnOpenVoid" style="margin-top:6px;">↺ Void Wrong Entry (Restore Stock)</button>
+      <div class="status-bar" id="tvProdStatus">Ready</div>
+    </div>
+
+    <!-- ==================== 2. QUALITY VIEW ==================== -->
+    <div id="viewQuality" class="hidden">
+      <div class="card">
+        <div id="qualScannerBox" class="scanner-box hidden"></div>
+        <button class="btn btn-accent" id="btnScanQual" style="margin-bottom:10px;">📷 Scan Barcode</button>
+
+        <div class="form-row">
+          <label class="field-label" data-en="Date" data-ru="Дата">Date</label>
+          <input type="date" id="qualDate" />
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part No." data-ru="№ детали">Part No.</label>
+          <input type="text" id="qualPartNo" list="qualPartList" placeholder="Search or Scan Part No." />
+          <datalist id="qualPartList"></datalist>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <div class="readonly-box" id="qualModel">-</div>
+          </div>
+          <div>
+            <label class="field-label" data-en="Type / Div" data-ru="Тип / Раздел">Type / Div</label>
+            <div class="readonly-box" id="qualTypeDiv">-</div>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Defect Type" data-ru="Тип брака">Defect Type</label>
+            <select id="qualDefectType"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Status" data-ru="Статус">Status</label>
+            <select id="qualStatus"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Defect Qty" data-ru="Кол-во брака">Defect Qty</label>
+          <input type="number" id="qualQty" value="1" min="1" />
+        </div>
+
+        <img id="qualPhotoPreview" class="photo-preview hidden" alt="Defect Preview" />
+        <input type="file" id="qualPhotoInput" accept="image/*" capture="environment" class="hidden" />
+        <div class="form-row-2col" style="margin-top:8px;">
+          <button class="btn btn-outline" id="btnQualPhoto">📸 Take Photo</button>
+          <button class="btn btn-primary" id="btnSaveQual">💾 Save</button>
+        </div>
+      </div>
+      <div class="status-bar" id="tvQualStatus">Loading RAW data...</div>
+    </div>
+
+    <!-- ==================== 3. WORKING STANDARD VIEW ==================== -->
+    <div id="viewWs" class="hidden">
+      <div class="card" id="wsFilterCard">
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <select id="wsCar"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Div. 1" data-ru="Разд. 1">Div. 1</label>
+            <select id="wsPart"></select>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Div. 2" data-ru="Разд. 2">Div. 2</label>
+            <select id="wsMaterial"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Div. 3" data-ru="Разд. 3">Div. 3</label>
+            <select id="wsOption"></select>
+          </div>
+        </div>
+        <div class="form-row-2col" style="margin-bottom:0; align-items:end;">
+          <div>
+            <label class="field-label" data-en="Process No." data-ru="№ процесса">Process No.</label>
+            <select id="wsProcess"></select>
+          </div>
+          <button class="btn btn-primary" id="btnOpenWs">Open PDF</button>
+        </div>
+      </div>
+
+      <div id="wsNavBar" class="card hidden" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px;">
+        <button class="btn btn-outline btn-sm" id="btnWsPrev">◀ Prev</button>
+        <span id="tvWsPage" style="font-weight:800; font-size:14px;">1 / 1</span>
+        <a id="btnWsExternal" href="#" target="_blank" class="btn btn-accent btn-sm" style="text-decoration:none;">Full Screen ↗</a>
+        <button class="btn btn-outline btn-sm" id="btnWsNext">Next ▶</button>
+      </div>
+
+      <iframe id="wsPdfFrame" class="pdf-frame hidden" title="Working Standard PDF"></iframe>
+      <div class="status-bar" id="tvWsStatus">Loading working standards...</div>
+    </div>
+
+    <!-- ==================== 4. MAINTENANCE VIEW ==================== -->
+    <div id="viewMaint" class="hidden">
+      <div class="card">
+        <img id="maintPhotoPreview" class="photo-preview hidden" alt="Repair Preview" />
+        <input type="file" id="maintPhotoInput" accept="image/*" capture="environment" class="hidden" />
+        <div class="form-row-2col">
+          <button class="btn btn-outline" id="btnMaintPhoto">📸 Repair Photo</button>
+          <button class="btn btn-primary" id="btnSaveMaint">💾 Save</button>
+        </div>
+
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Date" data-ru="Дата">Date</label>
+            <input type="date" id="maintDate" />
+          </div>
+          <div>
+            <label class="field-label" data-en="Equipment ID" data-ru="ID оборудования">Equipment ID</label>
+            <select id="maintEquipId"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Failure Type" data-ru="Тип поломки">Failure Type</label>
+          <select id="maintFailureType"></select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Parts Used (Optional)" data-ru="Запчасть (необяз.)">Parts Used (Optional)</label>
+          <input type="text" id="maintPartNo" list="maintPartList" placeholder="Select or type Part No." />
+          <datalist id="maintPartList"></datalist>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Part Stock Info" data-ru="Остаток запчасти">Part Stock Info</label>
+            <div class="readonly-box" id="maintPartInfo">-</div>
+          </div>
+          <div>
+            <label class="field-label" data-en="Used Qty" data-ru="Кол-во">Used Qty</label>
+            <input type="number" id="maintQty" value="1" min="1" />
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Supervision" data-ru="Ответственный">Supervision</label>
+            <input type="text" id="maintSupervision" />
+          </div>
+          <div>
+            <label class="field-label" data-en="Status" data-ru="Статус">Status</label>
+            <select id="maintStatus">
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Pending Parts">Pending Parts</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:0;">
+          <label class="field-label" data-en="Remarks" data-ru="Примечание">Remarks</label>
+          <input type="text" id="maintRemarks" placeholder="Repair details / Notes" />
+        </div>
+      </div>
+      <button class="btn btn-outline hidden" id="btnRetryMaintQueue" style="margin-bottom:8px;">⚠️ Retry Unconfirmed Stock Sync</button>
+      <div class="status-bar" id="tvMaintStatus">Loading equipment & parts...</div>
+    </div>
+
+    <!-- ==================== 5. PART LIST VIEW ==================== -->
+    <div id="viewPartList" class="hidden">
+      <div class="card">
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Date" data-ru="Дата">Date</label>
+            <input type="date" id="plDate" />
+          </div>
+          <div>
+            <label class="field-label" data-en="Type" data-ru="Тип">Type</label>
+            <select id="plType">
+              <option value="OUT">OUT</option>
+              <option value="IN">IN</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part No." data-ru="№ детали">Part No.</label>
+          <input type="text" id="plPartNo" list="plPartList" placeholder="Select or type Part No." />
+          <datalist id="plPartList"></datalist>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part Name" data-ru="Название детали">Part Name</label>
+          <div class="readonly-box" id="plPartName">-</div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Maker" data-ru="Производитель">Maker</label>
+            <div class="readonly-box" id="plMaker">-</div>
+          </div>
+          <div>
+            <label class="field-label" data-en="Current Stock" data-ru="Текущий остаток">Current Stock</label>
+            <div class="readonly-box" id="plStock">-</div>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Qty" data-ru="Кол-во">Qty</label>
+            <input type="number" id="plQty" value="1" min="1" />
+          </div>
+          <div>
+            <label class="field-label" data-en="App. Machine" data-ru="Оборудование">App. Machine</label>
+            <input type="text" id="plMachine" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Remarks" data-ru="Примечание">Remarks</label>
+          <input type="text" id="plRemarks" />
+        </div>
+        <button class="btn btn-primary" id="btnSavePartList">💾 Save Transaction</button>
+      </div>
+      <div class="status-bar" id="tvPlStatus">Loading parts master...</div>
+    </div>
+
+    <!-- ==================== 6. INVENTORY VIEW ==================== -->
+    <div id="viewInventory" class="hidden">
+      <div class="card">
+        <div id="invScannerBox" class="scanner-box hidden"></div>
+        <button class="btn btn-accent" id="btnScanInv" style="margin-bottom:10px;">📷 Scan Barcode</button>
+
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <select id="invCar"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Division" data-ru="Раздел">Division</label>
+            <div class="readonly-box" id="invDiv">-</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part No." data-ru="№ детали">Part No.</label>
+          <input type="text" id="invPartNo" list="invPartNoList" placeholder="Search or Scan Part No." />
+          <datalist id="invPartNoList"></datalist>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part Name" data-ru="Название детали">Part Name</label>
+          <input type="text" id="invPartName" list="invPartNameList" placeholder="Search Part Name" />
+          <datalist id="invPartNameList"></datalist>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Current Stock" data-ru="Текущий остаток">Current Stock</label>
+            <div class="readonly-box" id="invRemain">-</div>
+          </div>
+          <div>
+            <label class="field-label" data-en="Location" data-ru="Ячейка / Место">Location</label>
+            <div class="readonly-box" id="invLocation">-</div>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <div style="font-size:13px; font-weight:800; margin-bottom:8px;" data-en="Stock IN / OUT (Admin Required)" data-ru="Приход / Расход (Требуется Админ)">Stock IN / OUT (Admin Required)</div>
+
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Type" data-ru="Тип">Type</label>
+            <select id="invType">
+              <option value="OUT">OUT</option>
+              <option value="IN">IN</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Transaction Qty" data-ru="Кол-во">Transaction Qty</label>
+            <input type="number" id="invQty" value="1" min="0.001" step="any" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Remarks" data-ru="Примечание">Remarks</label>
+          <input type="text" id="invRemarks" />
+        </div>
+        <button class="btn btn-primary" id="btnSaveInv">💾 Save Stock IN/OUT</button>
+      </div>
+      <div class="status-bar" id="tvInvStatus">Loading inventory...</div>
+    </div>
+
+    <!-- ==================== 7. BOM VIEW ==================== -->
+    <div id="viewBom" class="hidden">
+      <div class="card">
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Model" data-ru="Модель">Model</label>
+            <select id="bomModel"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Division" data-ru="Раздел">Division</label>
+            <select id="bomDivision"></select>
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div>
+            <label class="field-label" data-en="Type" data-ru="Тип">Type</label>
+            <select id="bomType"></select>
+          </div>
+          <div>
+            <label class="field-label" data-en="Unit" data-ru="Ед. изм.">Unit</label>
+            <select id="bomUnit"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Seat Position" data-ru="Позиция сиденья">Seat Position</label>
+          <select id="bomPosition">
+            <option value="0">FRT CUSHION LH</option>
+            <option value="1">FRT CUSHION RH</option>
+            <option value="2">FRT BACK LH</option>
+            <option value="3">FRT BACK RH</option>
+            <option value="4">REAR CUSHION BENCH</option>
+            <option value="5">REAR BACK LH</option>
+            <option value="6">REAR BACK RH</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Part Name (KR or RU)" data-ru="Название детали (KR/RU)">Part Name (KR or RU)</label>
+          <input type="text" id="bomPartName" placeholder="Part Name" />
+        </div>
+        <div class="form-row">
+          <label class="field-label" data-en="Usage Qty" data-ru="Норма расхода">Usage Qty</label>
+          <input type="number" id="bomUsageQty" step="any" placeholder="Qty" />
+        </div>
+
+        <img id="bomPhotoPreview" class="photo-preview hidden" alt="BOM Preview" />
+        <input type="file" id="bomPhotoInput" accept="image/*" capture="environment" class="hidden" />
+        <div class="form-row-2col">
+          <button class="btn btn-outline" id="btnBomPhoto">📸 Take Photo</button>
+          <button class="btn btn-primary" id="btnSaveBom">💾 Save BOM</button>
+        </div>
+      </div>
+      <div class="status-bar" id="tvBomStatus">Loading RAW options...</div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DIALOG ==================== -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Dialog</div>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. API ENDPOINTS (Identical to Android App)
+    // =========================================================================
+    const API = {
+      AUTH: "https://script.google.com/macros/s/AKfycbwW7Cjr2uBZmV8sJHwcuG0ep-1hbOfcPB3Ba34ksSUHKnXzCgup5hauzfLcwjttz7oUHA/exec",
+      BOM: "https://script.google.com/macros/s/AKfycbxz0PND5AiBOhbRhXf-gYFeMgLWycWQW004-3ERKN-RZybO-f2Q6X9bZP7ahZm9hU7YMA/exec",
+      INVENTORY: "https://script.google.com/macros/s/AKfycbxwd_PUddB7SBMV2b-4HvBTX1WcYb2fvTnw1LGXbtmGACoUAHlOr24r5N0CZl9S-VMy/exec",
+      QUALITY: "https://script.google.com/macros/s/AKfycbymIus_tz1ptzi0AgLCYnCUR1Ebcl4dPZRftukF3KwQQA4Oq-EQDact3OHxH2X3DPQ6/exec",
+      MAINTENANCE: "https://script.google.com/macros/s/AKfycbxMAOAN3PRiWDDAA_4w3_UQ8NuC5Wof8IcjcqWwb8VLHlWjwx7ETXt2tE4eInxK3FNVPw/exec",
+      PART_LIST: "https://script.google.com/macros/s/AKfycbzxtVOBBnH6Q33xCTChZo2JhoLUzyzETNhbotylaMvYutlxqcrOjGqEeO713ETf6H5m/exec",
+      WS: "https://script.google.com/macros/s/AKfycbzEBy84ZDZxV4jGerJYrqkZGxtC2qJJwP71HHokjONuaaAcN75eq3AS4hNCA1Q-iW2g/exec"
+    };
+
+    // =========================================================================
+    // 2. STATE, STORAGE & HELPERS
+    // =========================================================================
+    const state = {
+      lang: localStorage.getItem("aap_lang") || "en",
+      homeMode: localStorage.getItem("aap_home_mode") || "grid",
+      role: localStorage.getItem("aap_role") || "GUEST",
+      userId: localStorage.getItem("aap_user_id") || "",
+      userPw: localStorage.getItem("aap_user_pw") || "",
+      currentView: "Home",
+      activeScanner: null,
+      activeScannerBoxId: null,
+      // Cached module datasets
+      bomDivMap: {},
+      prodDivMap: {},
+      prodProgressItems: [],
+      prodPeriod: 0,
+      qualParts: [],
+      qualPartMap: {},
+      qualPhotoB64: "",
+      bomPhotoB64: "",
+      maintPhotoB64: "",
+      maintParts: [],
+      maintPartMap: {},
+      partListItems: [],
+      partListMap: {},
+      invAllItems: [],
+      invFilteredItems: [],
+      invBarcodeMap: {},
+      invPartNoMap: {},
+      invCurrentItem: null,
+      wsDocs: [],
+      wsCurrentPages: [],
+      wsPageIdx: 0
+    };
+
+    const isRu = () => state.lang === "ru";
+    const msg = (en, ru) => (isRu() ? ru : en);
+    const isAdmin = () => state.role === "MAIN" || state.role === "NORMAL";
+    const isMainAdmin = () => state.role === "MAIN";
+    const todayStr = () => {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    };
+
+    function getOrCreateTxId(scope, signature) {
+      const savedSig = localStorage.getItem(`tx_sig_${scope}`) || "";
+      const savedId = localStorage.getItem(`tx_id_${scope}`) || "";
+      if (savedSig === signature && savedId) return savedId;
+      const newId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "tx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(`tx_sig_${scope}`, signature);
+      localStorage.setItem(`tx_id_${scope}`, newId);
+      return newId;
+    }
+
+    function clearTxId(scope) {
+      localStorage.removeItem(`tx_sig_${scope}`);
+      localStorage.removeItem(`tx_id_${scope}`);
+    }
+
+    // CORS-safe POST using text/plain (Apps Script parses e.postData.contents identically)
+    async function postGas(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
+    async function getGas(url) {
+      const res = await fetch(url, { method: "GET", redirect: "follow" });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function beepFeedback() {
+      try {
+        if (navigator.vibrate) navigator.vibrate(120);
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 120);
+      } catch (_) {}
+    }
+
+    // Resize image on Canvas and return pure Base64 (without data:image/... prefix)
+    function processImageFile(file, maxDim = 1600, quality = 0.80) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (Math.max(w, h) > maxDim) {
+              const ratio = maxDim / Math.max(w, h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              dataUrl,
+              base64: dataUrl.split(",")[1]
+            });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 3. CAMERA BARCODE SCANNER (iOS Safari Compatible)
+    // =========================================================================
+    async function stopBarcodeScanner() {
+      if (state.activeScanner) {
+        try {
+          await state.activeScanner.stop();
+          await state.activeScanner.clear();
+        } catch (_) {}
+        state.activeScanner = null;
+      }
+      if (state.activeScannerBoxId) {
+        const box = document.getElementById(state.activeScannerBoxId);
+        if (box) {
+          box.innerHTML = "";
+          box.classList.add("hidden");
+        }
+        state.activeScannerBoxId = null;
+      }
+    }
+
+    async function toggleBarcodeScanner(boxId, btnEl, onDetected) {
+      if (state.activeScannerBoxId === boxId) {
+        await stopBarcodeScanner();
+        btnEl.textContent = msg("📷 Scan Barcode", "📷 Сканировать штрихкод");
+        return;
+      }
+      await stopBarcodeScanner();
+
+      if (typeof Html5Qrcode === "undefined") {
+        alert(msg("Barcode library not loaded. Check internet connection.", "Библиотека сканера не загружена."));
+        return;
+      }
+
+      const box = document.getElementById(boxId);
+      box.classList.remove("hidden");
+      box.innerHTML = `<div id="${boxId}_reader" style="width:100%;"></div>`;
+      state.activeScannerBoxId = boxId;
+      btnEl.textContent = msg("⏹ Stop Scanner", "⏹ Остановить камеру");
+
+      try {
+        const qr = new Html5Qrcode(`${boxId}_reader`);
+        state.activeScanner = qr;
+        await qr.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 240, height: 120 } },
+          async (decodedText) => {
+            beepFeedback();
+            await stopBarcodeScanner();
+            btnEl.textContent = msg("📷 Scan Barcode", "📷 Сканировать штрихкод");
+            onDetected(decodedText.trim());
+          },
+          () => {}
+        );
+        // Ensure playsinline on iOS Safari video tag
+        const vid = box.querySelector("video");
+        if (vid) {
+          vid.setAttribute("playsinline", "true");
+          vid.setAttribute("muted", "true");
+        }
+      } catch (err) {
+        await stopBarcodeScanner();
+        btnEl.textContent = msg("📷 Scan Barcode", "📷 Сканировать штрихкод");
+        alert(msg(
+          "Camera start failed (HTTPS & Camera permission required): " + err,
+          "Ошибка камеры (требуется HTTPS и разрешение): " + err
+        ));
+      }
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & HOME MENU
+    // =========================================================================
+    const MENU_ITEMS = [
+      { id: "Production", icon: "🏭", title: "Production", descEn: "Plan · Actual · Progress", descRu: "План · Факт · Прогресс", admin: true },
+      { id: "Quality", icon: "🔍", title: "Quality", descEn: "Defect Log & Photo", descRu: "Брак и фотофиксация", admin: false },
+      { id: "Ws", icon: "📋", title: "Working Standard", descEn: "Work Instructions", descRu: "Рабочие стандарты", admin: false },
+      { id: "Maintenance", icon: "🛠️", title: "Maintenance", descEn: "Equipment & Repair", descRu: "Ремонт оборудования", admin: true },
+      { id: "PartList", icon: "🔩", title: "Part List", descEn: "Consumables & Spare", descRu: "Склад запчастей", admin: true },
+      { id: "Inventory", icon: "📦", title: "Inventory", descEn: "Material IN / OUT", descRu: "Приход / Расход", admin: false },
+      { id: "Bom", icon: "🧩", title: "BOM", descEn: "BOM & Part Usage", descRu: "Спецификация BOM", admin: true },
+      { id: "Setting", icon: "⚙️", title: "Setting", descEn: "Admin Account", descRu: "Настройки админа", admin: true }
+    ];
+
+    function navigateTo(viewId) {
+      stopBarcodeScanner();
+      const allViews = ["Home", "Production", "Quality", "Ws", "Maintenance", "PartList", "Inventory", "Bom"];
+      allViews.forEach(v => document.getElementById("view" + v).classList.add("hidden"));
+      document.getElementById("view" + viewId).classList.remove("hidden");
+      state.currentView = viewId;
+
+      const isHome = viewId === "Home";
+      document.getElementById("btnHome").classList.toggle("hidden", isHome);
+      const item = MENU_ITEMS.find(m => m.id === viewId);
+      document.getElementById("headerTitle").textContent = isHome ? "Smart Factory" : (item ? item.title : viewId);
+      window.scrollTo(0, 0);
+
+      if (viewId === "Production") initProduction();
+      if (viewId === "Quality") initQuality();
+      if (viewId === "Ws") initWs();
+      if (viewId === "Maintenance") initMaintenance();
+      if (viewId === "PartList") initPartList();
+      if (viewId === "Inventory") initInventory();
+      if (viewId === "Bom") initBom();
+    }
+
+    function openMenuModule(item) {
+      if (item.id === "Setting") {
+        openAdminModal();
+        return;
+      }
+      if (item.admin && !isAdmin()) {
+        openLoginModal(() => navigateTo(item.id));
+        return;
+      }
+      navigateTo(item.id);
+    }
+
+    function renderHome() {
+      // Update language buttons
+      document.getElementById("btnLangEn").classList.toggle("active", !isRu());
+      document.getElementById("btnLangRu").classList.toggle("active", isRu());
+
+      // Update mode buttons
+      const isGrid = state.homeMode === "grid";
+      document.getElementById("btnModeGrid").classList.toggle("active", isGrid);
+      document.getElementById("btnModeDeck").classList.toggle("active", !isGrid);
+      document.getElementById("btnModeDeck").textContent = msg("SHUFFLE", "КАРТОЧКИ");
+      document.getElementById("btnModeGrid").textContent = msg("GRID (2×4)", "СЕТКА (2×4)");
+
+      // Update Admin status pill
+      const tvAdmin = document.getElementById("tvAdminStatus");
+      const btnQuick = document.getElementById("btnQuickAdmin");
+      if (isAdmin()) {
+        const roleLabel = isMainAdmin() ? msg("Main Admin", "Главный админ") : msg("Normal Admin", "Обычный админ");
+        tvAdmin.innerHTML = `<strong>${roleLabel}:</strong> ${escapeHtml(state.userId)}`;
+        btnQuick.textContent = msg("Menu", "Меню");
+      } else {
+        tvAdmin.textContent = msg("Guest Mode (Open menus only)", "Гостевой режим");
+        btnQuick.textContent = msg("Login", "Войти");
+      }
+
+      // Render Grid & Shuffle Deck
+      const gridEl = document.getElementById("homeGridContainer");
+      const deckTrack = document.getElementById("deckTrack");
+      const deckDots = document.getElementById("deckDots");
+      gridEl.innerHTML = "";
+      deckTrack.innerHTML = "";
+      deckDots.innerHTML = "";
+
+      MENU_ITEMS.forEach((item, idx) => {
+        const badgeHtml = item.admin
+          ? `<span class="badge badge-admin">${msg("ADMIN", "АДМИН")}</span>`
+          : `<span class="badge badge-open">${msg("OPEN", "ОБЩИЙ")}</span>`;
+        const desc = isRu() ? item.descRu : item.descEn;
+
+        // Grid Card
+        const gCard = document.createElement("div");
+        gCard.className = "menu-card";
+        gCard.innerHTML = `${badgeHtml}<div class="menu-icon">${item.icon}</div><div class="menu-title">${item.title}</div><div class="menu-desc">${desc}</div>`;
+        gCard.onclick = () => openMenuModule(item);
+        gridEl.appendChild(gCard);
+
+        // Deck Card
+        const dCard = document.createElement("div");
+        dCard.className = "deck-card";
+        dCard.innerHTML = `${badgeHtml}<div class="menu-icon">${item.icon}</div><div class="menu-title">${item.title}</div><div class="menu-desc">${desc}</div>`;
+        dCard.onclick = () => openMenuModule(item);
+        deckTrack.appendChild(dCard);
+
+        // Dot
+        const dot = document.createElement("div");
+        dot.className = "deck-dot" + (idx === 0 ? " active" : "");
+        deckDots.appendChild(dot);
+      });
+
+      gridEl.classList.toggle("hidden", !isGrid);
+      document.getElementById("homeDeckContainer").classList.toggle("hidden", isGrid);
+
+      // Apply localized labels across all views
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = isRu() ? el.getAttribute("data-ru") : el.getAttribute("data-en");
+      });
+    }
+
+    // =========================================================================
+    // 5. ADMIN AUTHENTICATION & GUIDE MODAL
+    // =========================================================================
+    function showModal(title, htmlContent) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlContent;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    function openLoginModal(onSuccess) {
+      showModal(msg("Admin Login", "Вход администратора"), `
+        <div class="form-row">
+          <label class="field-label">${msg("Admin ID", "ID администратора")}</label>
+          <input type="text" id="loginId" autocomplete="username" />
+        </div>
+        <div class="form-row">
+          <label class="field-label">${msg("Password", "Пароль")}</label>
+          <input type="password" id="loginPw" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" id="btnDoLogin">${msg("Login", "Войти")}</button>
+      `);
+
+      document.getElementById("btnDoLogin").onclick = async () => {
+        const id = document.getElementById("loginId").value.trim();
+        const pw = document.getElementById("loginPw").value.trim();
+        if (!id || !pw) return alert(msg("Please enter ID and Password.", "Введите ID и пароль."));
+        const btn = document.getElementById("btnDoLogin");
+        btn.disabled = true;
+        try {
+          const res = await postGas(API.AUTH, { action: "login", id, password: pw });
+          if (res.status === "ok") {
+            state.role = res.role || "NORMAL";
+            state.userId = res.id || id;
+            state.userPw = pw;
+            localStorage.setItem("aap_role", state.role);
+            localStorage.setItem("aap_user_id", state.userId);
+            localStorage.setItem("aap_user_pw", state.userPw);
+            closeModal();
+            renderHome();
+            if (onSuccess) onSuccess();
+          } else {
+            alert(res.message || msg("Login failed.", "Ошибка входа."));
+          }
+        } catch (e) {
+          alert("Network error: " + e.message);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+
+    function openAdminModal() {
+      if (!isAdmin()) {
+        openLoginModal();
+        return;
+      }
+      const roleLabel = isMainAdmin() ? msg("Main Admin", "Главный админ") : msg("Normal Admin", "Обычный админ");
+      showModal(`${roleLabel}: ${state.userId}`, `
+        ${isMainAdmin() ? `<button class="btn btn-outline" id="btnShowRegNormal" style="margin-bottom:8px;">➕ ${msg("Register Normal Admin", "Регистрация обычного админа")}</button>` : ""}
+        <button class="btn btn-outline" id="btnShowChgPw" style="margin-bottom:8px;">🔑 ${msg("Change Password", "Изменить пароль")}</button>
+        <button class="btn btn-danger" id="btnDoLogout">🚪 ${msg("Log Out", "Выйти")}</button>
+      `);
+
+      if (isMainAdmin()) {
+        document.getElementById("btnShowRegNormal").onclick = () => {
+          showModal(msg("Register Normal Admin", "Регистрация обычного админа"), `
+            <div class="form-row"><label class="field-label">New ID</label><input type="text" id="regId" /></div>
+            <div class="form-row"><label class="field-label">Password</label><input type="password" id="regPw" /></div>
+            <div class="form-row"><label class="field-label">Name</label><input type="text" id="regName" /></div>
+            <div class="form-row"><label class="field-label">E-mail</label><input type="email" id="regEmail" /></div>
+            <button class="btn btn-primary" id="btnRegSubmit">${msg("Register", "Зарегистрировать")}</button>
+          `);
+          document.getElementById("btnRegSubmit").onclick = async () => {
+            const newId = document.getElementById("regId").value.trim();
+            const newPassword = document.getElementById("regPw").value.trim();
+            const newName = document.getElementById("regName").value.trim();
+            const newEmail = document.getElementById("regEmail").value.trim();
+            if (!newId || !newPassword) return alert("ID and Password are required.");
+            const res = await postGas(API.AUTH, {
+              action: "registerNormal",
+              callerId: state.userId,
+              callerPassword: state.userPw,
+              newId, newPassword, newName, newEmail
+            });
+            alert(res.message || res.status);
+            if (res.status === "ok") closeModal();
+          };
+        };
+      }
+
+      document.getElementById("btnShowChgPw").onclick = () => {
+        showModal(msg("Change Password", "Изменить пароль"), `
+          <div class="form-row">
+            <label class="field-label">Target Normal Admin ID</label>
+            <input type="text" id="chgTargetId" value="${isMainAdmin() ? "" : escapeHtml(state.userId)}" ${isMainAdmin() ? "" : "disabled"} />
+          </div>
+          ${!isMainAdmin() ? `<div class="form-row"><label class="field-label">Current Password</label><input type="password" id="chgCurPw" /></div>` : ""}
+          <div class="form-row"><label class="field-label">New Password</label><input type="password" id="chgNewPw" /></div>
+          <button class="btn btn-primary" id="btnChgSubmit">${msg("Update", "Обновить")}</button>
+        `);
+        document.getElementById("btnChgSubmit").onclick = async () => {
+          const targetId = document.getElementById("chgTargetId").value.trim();
+          const currentPassword = document.getElementById("chgCurPw") ? document.getElementById("chgCurPw").value.trim() : "";
+          const newPassword = document.getElementById("chgNewPw").value.trim();
+          if (!targetId || !newPassword) return alert("Please fill in required fields.");
+          const res = await postGas(API.AUTH, {
+            action: "changeNormalPw",
+            callerId: state.userId,
+            callerPassword: state.userPw,
+            targetId,
+            currentPassword,
+            newPassword,
+            isMainCaller: isMainAdmin()
+          });
+          alert(res.message || res.status);
+          if (res.status === "ok") {
+            if (!isMainAdmin() && targetId === state.userId) {
+              state.userPw = newPassword;
+              localStorage.setItem("aap_user_pw", newPassword);
+            }
+            closeModal();
+          }
+        };
+      };
+
+      document.getElementById("btnDoLogout").onclick = () => {
+        state.role = "GUEST";
+        state.userId = "";
+        state.userPw = "";
+        localStorage.removeItem("aap_role");
+        localStorage.removeItem("aap_user_id");
+        localStorage.removeItem("aap_user_pw");
+        closeModal();
+        renderHome();
+      };
+    }
+
+    function openGuideModal() {
+      showModal("AAP Smart Factory Guide", `
+        <div style="font-size:13px; line-height:1.5; color:#334155;">
+          <p><strong>📱 iOS 홈 화면 앱 등록 방법 (Safari):</strong><br/>
+          하단 공유 버튼(⬆️) → <strong>"홈 화면에 추가"</strong>를 누르면 앱처럼 전체 화면으로 실행됩니다.</p>
+          <p><strong>🔓 OPEN 메뉴 (로그인 불필요):</strong><br/>
+          • <strong>Quality:</strong> 바코드 스캔·불량 등록·사진 첨부<br/>
+          • <strong>Working Standard:</strong> 공정별 작업표준서 PDF 조회<br/>
+          • <strong>Inventory:</strong> 바코드 스캔·품번/품명 및 현재고 조회</p>
+          <p><strong>🔒 ADMIN 메뉴 (관리자 로그인 필수):</strong><br/>
+          • <strong>Production:</strong> 생산계획(Sewing 시 BOM 기준 SUB 재고 자동 차감), 실적, 진도율, 오입력 취소(Void)<br/>
+          • <strong>Maintenance:</strong> 설비 고장 수리 등록 및 예비품 재고 차감<br/>
+          • <strong>Part List & BOM:</strong> 예비품 입출고 및 BOM 기준 등록</p>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 6. MODULE 1: PRODUCTION & VOID
+    // =========================================================================
+    let prodInitialized = false;
+    async function initProduction() {
+      document.getElementById("prodPlanDate").value = todayStr();
+      document.getElementById("prodActualDate").value = todayStr();
+      if (state.userId) {
+        document.getElementById("prodPlanRemarks").value = state.userId;
+        document.getElementById("prodActualRemarks").value = state.userId;
+      }
+      updatePlanHint();
+
+      if (!prodInitialized) {
+        prodInitialized = true;
+        document.getElementById("tabProdPlan").onclick = () => switchProdTab(0);
+        document.getElementById("tabProdActual").onclick = () => switchProdTab(1);
+        document.getElementById("tabProdProgress").onclick = () => { switchProdTab(2); loadProdProgress(); };
+        document.getElementById("prodPlanProcess").onchange = updatePlanHint;
+        document.getElementById("prodPlanModel").onchange = () => fillDivSelect("prodPlanDiv", state.prodDivMap, document.getElementById("prodPlanModel").value);
+        document.getElementById("prodActualModel").onchange = () => fillDivSelect("prodActualDiv", state.prodDivMap, document.getElementById("prodActualModel").value);
+        document.getElementById("prodProgProcess").onchange = renderProdProgress;
+        document.getElementById("prodProgModel").onchange = renderProdProgress;
+
+        document.querySelectorAll("[data-period]").forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll("[data-period]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.prodPeriod = Number(btn.getAttribute("data-period"));
+            loadProdProgress();
+          };
+        });
+
+        document.getElementById("btnSavePlan").onclick = saveProdPlan;
+        document.getElementById("btnSaveActual").onclick = saveProdActual;
+        document.getElementById("btnOpenVoid").onclick = openVoidModal;
+      }
+
+      const st = document.getElementById("tvProdStatus");
+      st.textContent = msg("Loading models & divisions...", "Загрузка моделей и разделов...");
+      try {
+        const res = await getGas(`${API.INVENTORY}?module=production&action=options`);
+        if (res.status === "ok") {
+          state.prodDivMap = res.divisionsByModel || {};
+          const models = res.models || [];
+          fillSelect("prodPlanModel", models);
+          fillDivSelect("prodPlanDiv", state.prodDivMap, models[0]);
+          fillSelect("prodActualModel", models);
+          fillDivSelect("prodActualDiv", state.prodDivMap, models[0]);
+          fillSelect("prodProgModel", [msg("All Models", "Все модели"), ...models], true);
+          st.textContent = msg(`Loaded ${models.length} models`, `Загружено моделей: ${models.length}`);
+        } else {
+          st.textContent = res.message || "Error loading options";
+        }
+      } catch (e) {
+        st.textContent = "Network error: " + e.message;
+      }
+    }
+
+    function switchProdTab(idx) {
+      ["tabProdPlan", "tabProdActual", "tabProdProgress"].forEach((id, i) => {
+        document.getElementById(id).classList.toggle("active", i === idx);
+      });
+      document.getElementById("secProdPlan").classList.toggle("hidden", idx !== 0);
+      document.getElementById("secProdActual").classList.toggle("hidden", idx !== 1);
+      document.getElementById("secProdProgress").classList.toggle("hidden", idx !== 2);
+    }
+
+    function updatePlanHint() {
+      const isSew = document.getElementById("prodPlanProcess").value === "Sewing";
+      document.getElementById("tvPlanHint").textContent = isSew
+        ? msg("* Sewing plan auto-deducts SUB parts based on BOM Usage.", "* План пошива автоматически списывает детали SUB по нормам BOM.")
+        : msg("* Cutting plan records target qty only (no stock deduction).", "* План раскроя фиксирует только плановое кол-во.");
+    }
+
+    async function saveProdPlan() {
+      const date = document.getElementById("prodPlanDate").value;
+      const process = document.getElementById("prodPlanProcess").value;
+      const model = document.getElementById("prodPlanModel").value;
+      const division = document.getElementById("prodPlanDiv").value;
+      const qty = Number(document.getElementById("prodPlanQty").value || 0);
+      const remarks = document.getElementById("prodPlanRemarks").value.trim();
+      if (!model || !division || qty <= 0) return alert(msg("Enter valid Model, Division, and Qty (> 0).", "Заполните все поля корректно."));
+
+      const sig = `PLAN|${date}|${process}|${model}|${division}|${qty}|${remarks}`;
+      const txId = getOrCreateTxId("prod_plan", sig);
+      const btn = document.getElementById("btnSavePlan");
+      const st = document.getElementById("tvProdStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving plan...", "Сохранение плана...");
+
+      try {
+        const res = await postGas(API.INVENTORY, {
+          module: "production", action: "plan", txId, date, process, model, division, qty, remarks, admin: state.userId
+        });
+        if (res.status === "ok") {
+          clearTxId("prod_plan");
+          document.getElementById("prodPlanQty").value = "";
+          const info = process === "Sewing"
+            ? `Saved (${model}/${division}: ${qty}) | Deducted ${res.deductedCount}/${res.bomTotalCount} SUB parts`
+            : `Cutting Plan saved (${model}/${division}: ${qty})`;
+          st.textContent = info;
+          alert(info);
+          if ((res.unmatchedParts && res.unmatchedParts.length) || (res.shortages && res.shortages.length)) {
+            let warn = "";
+            if (res.unmatchedParts.length) {
+              warn += "[Unmatched BOM Parts]\n" + res.unmatchedParts.map(u => `• ${u.partNo}: ${u.reason}`).join("\n") + "\n\n";
+            }
+            if (res.shortages.length) {
+              warn += "[Negative Stock Warning]\n" + res.shortages.map(s => `• ${s.partNo}: ${s.beforeStock} → ${s.afterStock}`).join("\n");
+            }
+            alert(warn);
+          }
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Network error: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function saveProdActual() {
+      const date = document.getElementById("prodActualDate").value;
+      const process = document.getElementById("prodActualProcess").value;
+      const model = document.getElementById("prodActualModel").value;
+      const division = document.getElementById("prodActualDiv").value;
+      const qty = Number(document.getElementById("prodActualQty").value || 0);
+      const remarks = document.getElementById("prodActualRemarks").value.trim();
+      if (!model || !division || qty <= 0) return alert(msg("Enter valid Model, Division, and Qty (> 0).", "Заполните все поля корректно."));
+
+      const sig = `ACTUAL|${date}|${process}|${model}|${division}|${qty}|${remarks}`;
+      const txId = getOrCreateTxId("prod_actual", sig);
+      const btn = document.getElementById("btnSaveActual");
+      const st = document.getElementById("tvProdStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving actual...", "Сохранение факта...");
+
+      try {
+        const res = await postGas(API.INVENTORY, {
+          module: "production", action: "actual", txId, date, process, model, division, qty, remarks, admin: state.userId
+        });
+        if (res.status === "ok") {
+          clearTxId("prod_actual");
+          document.getElementById("prodActualQty").value = "";
+          const info = `Actual saved (${process} | ${model}/${division}: ${qty})`;
+          st.textContent = info;
+          alert(info);
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Network error: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadProdProgress() {
+      const st = document.getElementById("tvProdStatus");
+      st.textContent = msg("Loading progress...", "Загрузка прогресса...");
+      let startDate = "", endDate = "";
+      const now = new Date();
+      const fmt = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+      if (state.prodPeriod === 1) {
+        startDate = endDate = fmt(now);
+      } else if (state.prodPeriod === 2) {
+        const day = now.getDay() || 7;
+        const mon = new Date(now);
+        mon.setDate(now.getDate() - day + 1);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        startDate = fmt(mon);
+        endDate = fmt(sun);
+      } else if (state.prodPeriod === 3) {
+        startDate = fmt(new Date(now.getFullYear(), now.getMonth(), 1));
+        endDate = fmt(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+      }
+
+      try {
+        const url = `${API.INVENTORY}?module=production&action=summary&startDate=${startDate}&endDate=${endDate}`;
+        const res = await getGas(url);
+        if (res.status === "ok") {
+          state.prodProgressItems = res.items || [];
+          renderProdProgress();
+          st.textContent = `Loaded ${state.prodProgressItems.length} records`;
+        }
+      } catch (e) {
+        st.textContent = "Load failed: " + e.message;
+      }
+    }
+
+    function renderProdProgress() {
+      const proc = document.getElementById("prodProgProcess").value;
+      const model = document.getElementById("prodProgModel").value;
+      const container = document.getElementById("prodProgressList");
+      const list = state.prodProgressItems.filter(i => (!proc || i.process === proc) && (!model || i.model === model));
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:#64748B;">${msg("No records found.", "Записи не найдены.")}</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(i => {
+        const color = i.progressRate >= 100 ? "#16A34A" : (i.progressRate >= 50 ? "#D97706" : "#DC2626");
+        const pct = Math.min(Math.max(i.progressRate, 0), 100);
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>[${escapeHtml(i.process)}] ${escapeHtml(i.model)} - ${escapeHtml(i.division)}</span>
+              <span style="color:${color};">${i.progressRate}%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${color};"></div></div>
+            <div style="font-size:13px; color:#475569;">Plan: <strong>${i.planQty}</strong> | Actual: <strong>${i.actualQty}</strong> | Remain: <strong>${i.remainQty}</strong></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openVoidModal() {
+      showModal(msg("Admin Void / Reverse Entry", "Отмена ошибочной записи"), `
+        <div class="seg-bar">
+          <button class="seg-btn active" data-vcat="inventory">Inventory</button>
+          <button class="seg-btn" data-vcat="plan">Prod. Plan</button>
+          <button class="seg-btn" data-vcat="actual">Prod. Actual</button>
+        </div>
+        <div id="voidListContainer" style="font-size:13px;">Loading...</div>
+      `);
+
+      const loadCat = async (cat) => {
+        const box = document.getElementById("voidListContainer");
+        box.textContent = "Loading...";
+        try {
+          const res = await getGas(`${API.INVENTORY}?module=void&category=${cat}&limit=25`);
+          const items = res.items || [];
+          if (!items.length) {
+            box.textContent = "No recent records.";
+            return;
+          }
+          box.innerHTML = items.map(it => {
+            const title = cat === "inventory"
+              ? `[${it.type}] ${it.partNo} (${it.qty} ${it.unit})`
+              : `[${it.process}] ${it.model} - ${it.division} : ${it.qty}`;
+            const sub = cat === "inventory"
+              ? `${it.car}/${it.div} | Stock: ${it.beforeStock} → ${it.afterStock}`
+              : `Date: ${it.date} | Admin: ${it.admin}`;
+            return `
+              <div class="card" style="padding:10px; background:${it.voided ? "#F1F5F9" : "#FFF"};">
+                <div style="font-weight:800;">${escapeHtml(title)}</div>
+                <div style="color:#475569; margin:3px 0;">${escapeHtml(sub)}</div>
+                ${it.voided
+                  ? `<span class="text-red" style="font-weight:800;">✔ VOIDED</span>`
+                  : `<button class="btn btn-danger btn-sm" onclick="executeVoid('${cat}', '${escapeHtml(it.txId)}')">Void & Restore</button>`
+                }
+              </div>
+            `;
+          }).join("");
+        } catch (e) {
+          box.textContent = "Error: " + e.message;
+        }
+      };
+
+      document.querySelectorAll("[data-vcat]").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("[data-vcat]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadCat(btn.getAttribute("data-vcat"));
+        };
+      });
+      loadCat("inventory");
+    }
+
+    window.executeVoid = async (category, targetTxId) => {
+      const reason = prompt(msg("Reason for void (optional):", "Причина отмены (необязательно):"));
+      if (reason === null) return;
+      try {
+        const res = await postGas(API.INVENTORY, {
+          module: "void", category, targetTxId, admin: state.userId, reason: reason.trim()
+        });
+        alert(res.message || res.status);
+        if (res.status === "ok") closeModal();
+      } catch (e) {
+        alert("Void failed: " + e.message);
+      }
+    };
+
+    // =========================================================================
+    // 7. MODULE 2: QUALITY
+    // =========================================================================
+    let qualInitialized = false;
+    async function initQuality() {
+      document.getElementById("qualDate").value = todayStr();
+      if (!qualInitialized) {
+        qualInitialized = true;
+        document.getElementById("btnScanQual").onclick = () => {
+          toggleBarcodeScanner("qualScannerBox", document.getElementById("btnScanQual"), (code) => {
+            document.getElementById("qualPartNo").value = code;
+            matchQualityPart(code);
+          });
+        };
+        document.getElementById("qualPartNo").addEventListener("input", e => matchQualityPart(e.target.value));
+        document.getElementById("btnQualPhoto").onclick = () => document.getElementById("qualPhotoInput").click();
+        document.getElementById("qualPhotoInput").onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const processed = await processImageFile(file, 1600, 0.82);
+          state.qualPhotoB64 = processed.base64;
+          const img = document.getElementById("qualPhotoPreview");
+          img.src = processed.dataUrl;
+          img.classList.remove("hidden");
+        };
+        document.getElementById("btnSaveQual").onclick = saveQuality;
+      }
+
+      const st = document.getElementById("tvQualStatus");
+      try {
+        const res = await getGas(`${API.QUALITY}?action=raw`);
+        if (res.status === "ok") {
+          state.qualParts = res.parts || [];
+          state.qualPartMap = {};
+          const dl = document.getElementById("qualPartList");
+          dl.innerHTML = "";
+          state.qualParts.forEach(p => {
+            state.qualPartMap[p.partNo.toUpperCase()] = p;
+            const opt = document.createElement("option");
+            opt.value = p.partNo;
+            dl.appendChild(opt);
+          });
+          fillSelect("qualDefectType", res.defectTypes || []);
+          fillSelect("qualStatus", res.statuses || []);
+          st.textContent = `Loaded ${state.qualParts.length} parts`;
+        }
+      } catch (e) {
+        st.textContent = "RAW load failed: " + e.message;
+      }
+    }
+
+    function matchQualityPart(raw) {
+      const m = state.qualPartMap[raw.trim().toUpperCase()];
+      document.getElementById("qualModel").textContent = m ? (m.model || "-") : "-";
+      document.getElementById("qualTypeDiv").textContent = m ? `${m.type || "-"} / ${m.div || "-"}` : "-";
+    }
+
+    async function saveQuality() {
+      const date = document.getElementById("qualDate").value;
+      const partNo = document.getElementById("qualPartNo").value.trim();
+      const qty = Number(document.getElementById("qualQty").value || 0);
+      if (!partNo || qty <= 0) return alert(msg("Enter Part No. and valid Qty (> 0).", "Введите № детали и кол-во."));
+
+      const matched = state.qualPartMap[partNo.toUpperCase()];
+      const model = matched ? matched.model : "";
+      const type = matched ? matched.type : "";
+      const div = matched ? matched.div : "";
+      const defectType = document.getElementById("qualDefectType").value;
+      const status = document.getElementById("qualStatus").value;
+
+      const sig = `${date}|${partNo}|${defectType}|${status}|${qty}|${state.qualPhotoB64.length}`;
+      const txId = getOrCreateTxId("quality_save", sig);
+      const btn = document.getElementById("btnSaveQual");
+      const st = document.getElementById("tvQualStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving defect record...", "Сохранение...");
+
+      try {
+        const res = await postGas(API.QUALITY, {
+          txId, date, partNo, model, type, div, defectType, status, qty, photoBase64: state.qualPhotoB64
+        });
+        if (res.status === "ok") {
+          clearTxId("quality_save");
+          document.getElementById("qualPartNo").value = "";
+          document.getElementById("qualQty").value = "1";
+          matchQualityPart("");
+          state.qualPhotoB64 = "";
+          document.getElementById("qualPhotoPreview").classList.add("hidden");
+          st.textContent = `Saved! (No. ${res.no})`;
+          alert(`Saved! (No. ${res.no})`);
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Save failed: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 8. MODULE 3: WORKING STANDARD
+    // =========================================================================
+    let wsInitialized = false;
+    async function initWs() {
+      if (!wsInitialized) {
+        wsInitialized = true;
+        document.getElementById("wsCar").onchange = () => updateWsCascade(1);
+        document.getElementById("wsPart").onchange = () => updateWsCascade(2);
+        document.getElementById("wsMaterial").onchange = () => updateWsCascade(3);
+        document.getElementById("wsOption").onchange = () => updateWsCascade(4);
+        document.getElementById("btnOpenWs").onclick = openWsPdf;
+        document.getElementById("btnWsPrev").onclick = () => { if (state.wsPageIdx > 0) { state.wsPageIdx--; renderWsPage(); } };
+        document.getElementById("btnWsNext").onclick = () => { if (state.wsPageIdx < state.wsCurrentPages.length - 1) { state.wsPageIdx++; renderWsPage(); } };
+      }
+
+      const st = document.getElementById("tvWsStatus");
+      try {
+        const res = await getGas(API.WS);
+        state.wsDocs = res.items || [];
+        const cars = [...new Set(state.wsDocs.map(d => d.car))];
+        fillSelect("wsCar", [msg("Model", "Модель"), ...cars], true);
+        updateWsCascade(1);
+        st.textContent = `Loaded ${state.wsDocs.length} standard pages`;
+      } catch (e) {
+        st.textContent = "Load failed: " + e.message;
+      }
+    }
+
+    function updateWsCascade(level) {
+      const car = document.getElementById("wsCar").value;
+      const part = document.getElementById("wsPart").value;
+      const mat = document.getElementById("wsMaterial").value;
+      const opt = document.getElementById("wsOption").value;
+
+      if (level <= 1) {
+        const parts = car ? [...new Set(state.wsDocs.filter(d => d.car === car).map(d => d.part))] : [];
+        fillSelect("wsPart", [msg("Div. 1", "Разд. 1"), ...parts], true);
+      }
+      if (level <= 2) {
+        const curPart = document.getElementById("wsPart").value;
+        const mats = (car && curPart) ? [...new Set(state.wsDocs.filter(d => d.car === car && d.part === curPart).map(d => d.material))] : [];
+        fillSelect("wsMaterial", [msg("Div. 2", "Разд. 2"), ...mats], true);
+      }
+      if (level <= 3) {
+        const curPart = document.getElementById("wsPart").value;
+        const curMat = document.getElementById("wsMaterial").value;
+        const opts = (car && curPart && curMat) ? [...new Set(state.wsDocs.filter(d => d.car === car && d.part === curPart && d.material === curMat).map(d => d.option))] : [];
+        fillSelect("wsOption", [msg("Div. 3", "Разд. 3"), ...opts], true);
+      }
+      if (level <= 4) {
+        const curPart = document.getElementById("wsPart").value;
+        const curMat = document.getElementById("wsMaterial").value;
+        const curOpt = document.getElementById("wsOption").value;
+        const procs = (car && curPart && curMat && curOpt)
+          ? [...new Set(state.wsDocs.filter(d => d.car === car && d.part === curPart && d.material === curMat && d.option === curOpt).map(d => d.process))]
+          : [];
+        fillSelect("wsProcess", [msg("Process No.", "№ процесса"), ...procs], true);
+      }
+    }
+
+    function openWsPdf() {
+      const car = document.getElementById("wsCar").value;
+      const part = document.getElementById("wsPart").value;
+      const mat = document.getElementById("wsMaterial").value;
+      const opt = document.getElementById("wsOption").value;
+      const proc = document.getElementById("wsProcess").value;
+      if (!car || !part || !mat || !opt || !proc) return alert(msg("Please select all 5 fields.", "Выберите все 5 пунктов."));
+
+      state.wsCurrentPages = state.wsDocs
+        .filter(d => d.car === car && d.part === part && d.material === mat && d.option === opt && d.process === proc)
+        .sort((a, b) => a.page - b.page);
+
+      if (!state.wsCurrentPages.length) return alert(msg("Working standard not found.", "Стандарт не найден."));
+      state.wsPageIdx = 0;
+      renderWsPage();
+    }
+
+    function renderWsPage() {
+      const doc = state.wsCurrentPages[state.wsPageIdx];
+      document.getElementById("wsNavBar").classList.remove("hidden");
+      document.getElementById("tvWsPage").textContent = `${state.wsPageIdx + 1} / ${state.wsCurrentPages.length}`;
+      document.getElementById("btnWsPrev").disabled = state.wsPageIdx <= 0;
+      document.getElementById("btnWsNext").disabled = state.wsPageIdx >= state.wsCurrentPages.length - 1;
+      document.getElementById("btnWsExternal").href = doc.previewUrl;
+
+      const frame = document.getElementById("wsPdfFrame");
+      frame.classList.remove("hidden");
+      frame.src = doc.previewUrl;
+    }
+
+    // =========================================================================
+    // 9. MODULE 4: MAINTENANCE
+    // =========================================================================
+    let maintInitialized = false;
+    async function initMaintenance() {
+      document.getElementById("maintDate").value = todayStr();
+      if (state.userId) document.getElementById("maintSupervision").value = state.userId;
+
+      if (!maintInitialized) {
+        maintInitialized = true;
+        document.getElementById("maintPartNo").addEventListener("input", e => matchMaintPart(e.target.value));
+        document.getElementById("btnMaintPhoto").onclick = () => document.getElementById("maintPhotoInput").click();
+        document.getElementById("maintPhotoInput").onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const processed = await processImageFile(file, 1280, 0.80);
+          state.maintPhotoB64 = processed.base64;
+          const img = document.getElementById("maintPhotoPreview");
+          img.src = processed.dataUrl;
+          img.classList.remove("hidden");
+        };
+        document.getElementById("btnSaveMaint").onclick = saveMaintenance;
+        document.getElementById("btnRetryMaintQueue").onclick = retryMaintPendingQueue;
+      }
+
+      refreshMaintQueueBtn();
+      const st = document.getElementById("tvMaintStatus");
+      try {
+        const res = await getGas(`${API.MAINTENANCE}?action=raw`);
+        if (res.status === "ok") {
+          fillSelect("maintEquipId", res.equipmentIds || []);
+          fillSelect("maintFailureType", res.failureTypes || []);
+          state.maintParts = res.parts || [];
+          state.maintPartMap = {};
+          const dl = document.getElementById("maintPartList");
+          dl.innerHTML = "";
+          state.maintParts.forEach(p => {
+            state.maintPartMap[p.partNo.toUpperCase()] = p;
+            const opt = document.createElement("option");
+            opt.value = p.partNo;
+            dl.appendChild(opt);
+          });
+          st.textContent = `Loaded ${(res.equipmentIds || []).length} machines, ${state.maintParts.length} parts`;
+        }
+      } catch (e) {
+        st.textContent = "RAW load failed: " + e.message;
+      }
+    }
+
+    function matchMaintPart(raw) {
+      const m = state.maintPartMap[raw.trim().toUpperCase()];
+      const box = document.getElementById("maintPartInfo");
+      if (!m) { box.textContent = "-"; return; }
+      box.textContent = m.inMaster ? `${m.partName} (Stock: ${m.stock} ${m.unit})` : `${m.partName} (Not in Master)`;
+    }
+
+    function getMaintQueue() {
+      try { return JSON.parse(localStorage.getItem("aap_maint_queue") || "[]"); } catch (_) { return []; }
+    }
+    function setMaintQueue(list) {
+      localStorage.setItem("aap_maint_queue", JSON.stringify(list));
+      refreshMaintQueueBtn();
+    }
+    function refreshMaintQueueBtn() {
+      const q = getMaintQueue();
+      const btn = document.getElementById("btnRetryMaintQueue");
+      btn.classList.toggle("hidden", q.length === 0);
+      if (q.length) btn.textContent = `⚠️ Retry Unconfirmed Stock Sync (${q.length})`;
+    }
+
+    async function saveMaintenance() {
+      const equipmentId = document.getElementById("maintEquipId").value;
+      if (!equipmentId) return alert("Select Equipment ID.");
+      const partNo = document.getElementById("maintPartNo").value.trim();
+      const usedQty = partNo ? Number(document.getElementById("maintQty").value || 0) : 0;
+      if (partNo && usedQty <= 0) return alert("Enter valid Qty (> 0).");
+
+      const date = document.getElementById("maintDate").value;
+      const failureType = document.getElementById("maintFailureType").value;
+      const supervision = document.getElementById("maintSupervision").value.trim();
+      const status = document.getElementById("maintStatus").value;
+      const remarks = document.getElementById("maintRemarks").value.trim();
+
+      const sig = `${date}|${equipmentId}|${failureType}|${partNo}|${usedQty}|${supervision}|${status}|${remarks}|${state.maintPhotoB64.length}`;
+      const txId = getOrCreateTxId("maint_save", sig);
+      const btn = document.getElementById("btnSaveMaint");
+      const st = document.getElementById("tvMaintStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving maintenance...", "Сохранение ТО...");
+
+      try {
+        const res = await postGas(API.MAINTENANCE, {
+          action: "save", txId, date, equipmentId, failureType, partNo, usedQty, supervision, status, remarks, photoBase64: state.maintPhotoB64
+        });
+        if (res.status === "ok") {
+          clearTxId("maint_save");
+          const stockTxId = `${txId}_stock`;
+          if (partNo && usedQty > 0) {
+            if (res.stockResult && res.stockResult.status === "ok") {
+              if (res.stockResult.newStock != null && state.maintPartMap[partNo.toUpperCase()]) {
+                state.maintPartMap[partNo.toUpperCase()].stock = res.stockResult.newStock;
+              }
+              alert(`Saved (Row ${res.row})! Stock: ${res.stockResult.newStock ?? "N/A"}`);
+            } else {
+              const q = getMaintQueue();
+              q.push({ stockTxId, date, partNo, usedQty, equipmentId, failureType, supervision, row: res.row });
+              setMaintQueue(q);
+              alert(`Maintenance saved (Row ${res.row}), but stock deduction unconfirmed. Use 'Retry Stock Sync' button.`);
+            }
+          } else {
+            alert(`Maintenance saved (Row ${res.row})!`);
+          }
+          document.getElementById("maintPartNo").value = "";
+          document.getElementById("maintQty").value = "1";
+          document.getElementById("maintRemarks").value = "";
+          matchMaintPart("");
+          state.maintPhotoB64 = "";
+          document.getElementById("maintPhotoPreview").classList.add("hidden");
+          st.textContent = `Saved (Row ${res.row})`;
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Save failed: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function retryMaintPendingQueue() {
+      const q = getMaintQueue();
+      if (!q.length) return;
+      const item = q[0];
+      try {
+        const res = await postGas(API.MAINTENANCE, { action: "retryStock", ...item });
+        if (res.status === "ok" && res.stockResult && res.stockResult.status === "ok") {
+          setMaintQueue(q.slice(1));
+          alert(`Stock confirmed for [${item.partNo}]! New stock: ${res.stockResult.newStock ?? "OK"}`);
+        } else {
+          alert("Still unconfirmed: " + (res.stockResult?.message || res.message || "Error"));
+        }
+      } catch (e) {
+        alert("Retry failed: " + e.message);
+      }
+    }
+
+    // =========================================================================
+    // 10. MODULE 5: PART LIST
+    // =========================================================================
+    let plInitialized = false;
+    async function initPartList() {
+      document.getElementById("plDate").value = todayStr();
+      if (state.userId) document.getElementById("plRemarks").value = state.userId;
+
+      if (!plInitialized) {
+        plInitialized = true;
+        document.getElementById("plPartNo").addEventListener("input", e => matchPlPart(e.target.value));
+        document.getElementById("btnSavePartList").onclick = savePartList;
+      }
+
+      const st = document.getElementById("tvPlStatus");
+      try {
+        const res = await getGas(`${API.PART_LIST}?action=parts`);
+        if (res.status === "ok") {
+          state.partListItems = res.parts || [];
+          state.partListMap = {};
+          const dl = document.getElementById("plPartList");
+          dl.innerHTML = "";
+          state.partListItems.forEach(p => {
+            state.partListMap[p.partNo.toUpperCase()] = p;
+            const opt = document.createElement("option");
+            opt.value = p.partNo;
+            dl.appendChild(opt);
+          });
+          st.textContent = `Loaded ${state.partListItems.length} parts`;
+        }
+      } catch (e) {
+        st.textContent = "Failed: " + e.message;
+      }
+    }
+
+    function matchPlPart(raw) {
+      const m = state.partListMap[raw.trim().toUpperCase()];
+      document.getElementById("plPartName").textContent = m ? (m.partName || "-") : "-";
+      document.getElementById("plMaker").textContent = m ? (m.maker || "-") : "-";
+      const stockEl = document.getElementById("plStock");
+      if (!m) {
+        stockEl.textContent = "-";
+        stockEl.className = "readonly-box";
+        return;
+      }
+      if (m.inMaster) {
+        stockEl.textContent = `${m.stock} ${m.unit} (Safety: ${m.safetyStock})`;
+        stockEl.className = "readonly-box" + (m.safetyStock > 0 && m.stock <= m.safetyStock ? " text-red" : "");
+        if (!document.getElementById("plMachine").value) document.getElementById("plMachine").value = m.appMachine || "";
+      } else {
+        stockEl.textContent = "Not tracked in Master";
+        stockEl.className = "readonly-box text-orange";
+      }
+    }
+
+    async function savePartList() {
+      const partNo = document.getElementById("plPartNo").value.trim();
+      const qty = Number(document.getElementById("plQty").value || 0);
+      const matched = state.partListMap[partNo.toUpperCase()];
+      if (!matched || qty <= 0) return alert(msg("Select a registered Part No. and valid Qty (> 0).", "Выберите зарегистрированный № детали."));
+
+      const date = document.getElementById("plDate").value;
+      const type = document.getElementById("plType").value;
+      const appMachine = document.getElementById("plMachine").value.trim();
+      const remarks = document.getElementById("plRemarks").value.trim();
+
+      const sig = `${date}|${type}|${matched.partNo}|${qty}|${appMachine}|${remarks}`;
+      const txId = getOrCreateTxId("part_tx", sig);
+      const btn = document.getElementById("btnSavePartList");
+      const st = document.getElementById("tvPlStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving transaction...", "Сохранение...");
+
+      try {
+        const res = await postGas(API.PART_LIST, {
+          action: "transaction", txId, date, type,
+          partNo: matched.partNo, partName: matched.partName, unit: matched.unit || "EA",
+          unitCost: matched.unitCost || 0, qty, appMachine, remarks
+        });
+        if (res.status === "ok") {
+          clearTxId("part_tx");
+          if (res.newStock != null) {
+            matched.stock = res.newStock;
+            matchPlPart(matched.partNo);
+          }
+          document.getElementById("plQty").value = "1";
+          st.textContent = `Saved (${type} ${qty}) | Stock: ${res.newStock ?? "Log only"}`;
+          alert(st.textContent);
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Failed: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 11. MODULE 6: INVENTORY
+    // =========================================================================
+    let invInitialized = false;
+    async function initInventory() {
+      if (state.userId) document.getElementById("invRemarks").value = state.userId;
+      if (!invInitialized) {
+        invInitialized = true;
+        document.getElementById("btnScanInv").onclick = () => {
+          toggleBarcodeScanner("invScannerBox", document.getElementById("btnScanInv"), (code) => {
+            const m = state.invBarcodeMap[code.toUpperCase()] || state.invPartNoMap[code.toUpperCase()];
+            if (m) {
+              applyInventoryItem(m);
+              document.getElementById("tvInvStatus").textContent = `Scanned: ${code} (${m.partNo})`;
+            } else {
+              document.getElementById("invPartNo").value = code;
+              alert(`Not found in sheet: ${code}`);
+            }
+          });
+        };
+        document.getElementById("invCar").onchange = () => filterInvByCar(document.getElementById("invCar").value);
+        document.getElementById("invPartNo").addEventListener("input", e => {
+          const val = e.target.value.trim().toUpperCase();
+          const m = state.invFilteredItems.find(i => i.partNo.toUpperCase() === val) || state.invPartNoMap[val];
+          if (m) applyInventoryItem(m);
+        });
+        document.getElementById("invPartName").addEventListener("input", e => {
+          const val = e.target.value.trim();
+          const m = state.invFilteredItems.find(i => getInvLocalName(i) === val || i.partNameEn === val || i.partNameRu === val || i.partNameKr === val);
+          if (m) applyInventoryItem(m);
+        });
+        document.getElementById("btnSaveInv").onclick = saveInventoryTx;
+      }
+
+      const st = document.getElementById("tvInvStatus");
+      st.textContent = msg("Loading INVENTORY...", "Загрузка склада...");
+      try {
+        const res = await getGas(API.INVENTORY);
+        if (res.status === "ok") {
+          state.invAllItems = res.items || [];
+          state.invBarcodeMap = {};
+          state.invPartNoMap = {};
+          state.invAllItems.forEach(it => {
+            if (it.barcode) state.invBarcodeMap[it.barcode.trim().toUpperCase()] = it;
+            if (it.partNo) state.invPartNoMap[it.partNo.trim().toUpperCase()] = it;
+          });
+          const cars = (res.cars && res.cars.length) ? res.cars : ["NX4", "NQ5"];
+          fillSelect("invCar", cars);
+          filterInvByCar(cars[0]);
+          st.textContent = `Loaded ${state.invAllItems.length} items`;
+        }
+      } catch (e) {
+        st.textContent = "Load failed: " + e.message;
+      }
+    }
+
+    function getInvLocalName(it) {
+      return isRu()
+        ? (it.partNameRu || it.partNameEn || it.partNameKr || "")
+        : (it.partNameEn || it.partNameKr || it.partNameRu || "");
+    }
+
+    function filterInvByCar(car) {
+      state.invFilteredItems = state.invAllItems.filter(i => i.car.toUpperCase() === car.toUpperCase());
+      const dlNo = document.getElementById("invPartNoList");
+      const dlName = document.getElementById("invPartNameList");
+      dlNo.innerHTML = "";
+      dlName.innerHTML = "";
+      state.invFilteredItems.forEach(i => {
+        const o1 = document.createElement("option"); o1.value = i.partNo; dlNo.appendChild(o1);
+        const o2 = document.createElement("option"); o2.value = getInvLocalName(i); dlName.appendChild(o2);
+      });
+    }
+
+    function applyInventoryItem(it) {
+      state.invCurrentItem = it;
+      document.getElementById("invCar").value = it.car;
+      document.getElementById("invDiv").textContent = it.div || "-";
+      document.getElementById("invPartNo").value = it.partNo;
+      document.getElementById("invPartName").value = getInvLocalName(it);
+      document.getElementById("invLocation").textContent = it.location || "-";
+
+      const remEl = document.getElementById("invRemain");
+      const num = Number(String(it.remain).replace(/,/g, "")) || 0;
+      remEl.textContent = it.unit ? `${it.remain} ${it.unit}` : it.remain;
+      remEl.className = "readonly-box " + (num <= 0 ? "text-red" : (num < 50 ? "text-orange" : "text-green"));
+    }
+
+    async function saveInventoryTx() {
+      if (!isAdmin()) {
+        openLoginModal();
+        return;
+      }
+      const it = state.invCurrentItem;
+      if (!it) return alert(msg("Select or scan a part first.", "Сначала выберите деталь."));
+      const type = document.getElementById("invType").value;
+      const qty = Number(document.getElementById("invQty").value || 0);
+      if (qty <= 0) return alert("Enter valid Qty (> 0).");
+
+      const curRemain = Number(String(it.remain).replace(/,/g, "")) || 0;
+      if (type === "OUT" && qty > curRemain) {
+        return alert(`Insufficient stock! (Current: ${it.remain})`);
+      }
+
+      const date = todayStr();
+      const remarks = document.getElementById("invRemarks").value.trim();
+      const sig = `${date}|${type}|${it.car}|${it.div}|${it.partNo}|${qty}|${remarks}`;
+      const txId = getOrCreateTxId("inv_tx", sig);
+
+      const btn = document.getElementById("btnSaveInv");
+      const st = document.getElementById("tvInvStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving stock transaction...", "Сохранение...");
+
+      try {
+        const res = await postGas(API.INVENTORY, {
+          txId, date, type, car: it.car, div: it.div, partNo: it.partNo,
+          partName: getInvLocalName(it), unit: it.unit, qty, remarks, admin: state.userId
+        });
+        if (res.status === "ok") {
+          clearTxId("inv_tx");
+          it.remain = res.newRemain;
+          applyInventoryItem(it);
+          document.getElementById("invQty").value = "1";
+          st.textContent = `Saved (${type} ${qty}) | Current Stock: ${res.newRemain}`;
+          alert(st.textContent);
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Save failed: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 12. MODULE 7: BOM
+    // =========================================================================
+    let bomInitialized = false;
+    async function initBom() {
+      if (!bomInitialized) {
+        bomInitialized = true;
+        document.getElementById("bomModel").onchange = () => fillDivSelect("bomDivision", state.bomDivMap, document.getElementById("bomModel").value);
+        document.getElementById("btnBomPhoto").onclick = () => document.getElementById("bomPhotoInput").click();
+        document.getElementById("bomPhotoInput").onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const processed = await processImageFile(file, 1920, 0.78);
+          state.bomPhotoB64 = processed.base64;
+          const img = document.getElementById("bomPhotoPreview");
+          img.src = processed.dataUrl;
+          img.classList.remove("hidden");
+        };
+        document.getElementById("btnSaveBom").onclick = saveBom;
+      }
+
+      const st = document.getElementById("tvBomStatus");
+      try {
+        const res = await getGas(API.BOM);
+        if (res.status === "success" && res.models) {
+          state.bomDivMap = res.divisionsByModel || {};
+          fillSelect("bomModel", res.models);
+          fillDivSelect("bomDivision", state.bomDivMap, res.models[0]);
+          fillSelect("bomType", res.types && res.types.length ? res.types : ["Common", "Vent", "Non-Vent"]);
+          fillSelect("bomUnit", res.units && res.units.length ? res.units : ["EA", "M", "CON", "ROLL"]);
+          st.textContent = "RAW options loaded";
+        }
+      } catch (e) {
+        st.textContent = "Failed: " + e.message;
+      }
+    }
+
+    async function saveBom() {
+      const vehicleModel = document.getElementById("bomModel").value;
+      const division = document.getElementById("bomDivision").value;
+      const type = document.getElementById("bomType").value;
+      const unit = document.getElementById("bomUnit").value || "EA";
+      const posIdx = Number(document.getElementById("bomPosition").value);
+      const partName = document.getElementById("bomPartName").value.trim();
+      const qty = document.getElementById("bomUsageQty").value.trim();
+
+      if (!vehicleModel || !division || !partName) return alert("Model, Division, and Part Name are required.");
+
+      const usage = {
+        frtCushLh: posIdx === 0 ? qty : "",
+        frtCushRh: posIdx === 1 ? qty : "",
+        frtBackLh: posIdx === 2 ? qty : "",
+        frtBackRh: posIdx === 3 ? qty : "",
+        rearCushBench: posIdx === 4 ? qty : "",
+        rearBackLh: posIdx === 5 ? qty : "",
+        rearBackRh: posIdx === 6 ? qty : ""
+      };
+
+      const sig = `${vehicleModel}|${division}|${posIdx}|${partName}|${type}|${unit}|${qty}|${state.bomPhotoB64.length}`;
+      const txId = getOrCreateTxId("bom_submit", sig);
+      const btn = document.getElementById("btnSaveBom");
+      const st = document.getElementById("tvBomStatus");
+      btn.disabled = true;
+      st.textContent = msg("Saving BOM...", "Сохранение BOM...");
+
+      try {
+        const res = await postGas(API.BOM, {
+          txId, vehicleModel, division, partName, type, unit, usage, photoBase64: state.bomPhotoB64 || null
+        });
+        if (res.status === "success" || res.status === "ok") {
+          clearTxId("bom_submit");
+          document.getElementById("bomPartName").value = "";
+          document.getElementById("bomUsageQty").value = "";
+          state.bomPhotoB64 = "";
+          document.getElementById("bomPhotoPreview").classList.add("hidden");
+          st.textContent = `Saved: ${vehicleModel} / ${division} - ${partName}`;
+          alert(st.textContent);
+        } else {
+          st.textContent = "Error: " + res.message;
+          alert(res.message);
+        }
+      } catch (e) {
+        st.textContent = "Save failed: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 13. SELECT HELPERS & BOOTSTRAP
+    // =========================================================================
+    function fillSelect(id, items, firstIsEmptyValue = false) {
+      const sel = document.getElementById(id);
+      sel.innerHTML = items.map((v, idx) => {
+        const val = (firstIsEmptyValue && idx === 0) ? "" : escapeHtml(v);
+        return `<option value="${val}">${escapeHtml(v)}</option>`;
+      }).join("");
+    }
+
+    function fillDivSelect(id, map, model) {
+      fillSelect(id, (model && map[model]) ? map[model] : []);
+    }
+
+    document.getElementById("btnHome").onclick = () => navigateTo("Home");
+    document.getElementById("btnHelp").onclick = openGuideModal;
+    document.getElementById("btnCloseModal").onclick = closeModal;
+    document.getElementById("btnQuickAdmin").onclick = openAdminModal;
+
+    document.getElementById("btnLangEn").onclick = () => {
+      state.lang = "en";
+      localStorage.setItem("aap_lang", "en");
+      renderHome();
+    };
+    document.getElementById("btnLangRu").onclick = () => {
+      state.lang = "ru";
+      localStorage.setItem("aap_lang", "ru");
+      renderHome();
+    };
+    document.getElementById("btnModeGrid").onclick = () => {
+      state.homeMode = "grid";
+      localStorage.setItem("aap_home_mode", "grid");
+      renderHome();
+    };
+    document.getElementById("btnModeDeck").onclick = () => {
+      state.homeMode = "deck";
+      localStorage.setItem("aap_home_mode", "deck");
+      renderHome();
+    };
+
+    document.getElementById("deckTrack").addEventListener("scroll", (e) => {
+      const el = e.target;
+      const cardWidth = el.clientWidth * 0.64;
+      const idx = Math.round(el.scrollLeft / Math.max(cardWidth, 1));
+      document.querySelectorAll(".deck-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    });
+
+    // Boot
+    renderHome();
+  </script>
+</body>
+</html>
