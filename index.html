@@ -516,6 +516,301 @@
       font-weight: 800;
     }
 
+    /* Detailed App Guide Modal (matches Android AppGuideHelper + Data Flow Map) */
+    .modal-box.modal-box-guide {
+      max-width: 500px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 12px;
+      overflow: hidden;
+    }
+
+    .modal-box-guide #modalBody {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .guide-subtitle {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin: -6px 0 10px;
+      line-height: 1.35;
+    }
+
+    .guide-tabs {
+      display: flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .guide-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .guide-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .guide-jump-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .guide-jump-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .guide-jump-btn:active {
+      background: #E2E8F0;
+    }
+
+    .guide-scroll {
+      flex: 1;
+      min-height: 180px;
+      overflow-y: auto;
+      padding-right: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .guide-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+      scroll-margin-top: 4px;
+    }
+
+    .guide-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .guide-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.25px;
+      flex-shrink: 0;
+    }
+
+    .guide-badge-common { background: #E2E8F0; color: #1E293B; }
+    .guide-badge-open   { background: #DBEAFE; color: #1E40AF; }
+    .guide-badge-admin  { background: #1E293B; color: #FFFFFF; }
+    .guide-badge-data   { background: #0284C7; color: #FFFFFF; }
+    .guide-badge-safety { background: #FEE2E2; color: #991B1B; }
+
+    .guide-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .guide-bullets {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #334155;
+    }
+
+    .guide-bullets li {
+      margin-bottom: 4px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .guide-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      background: #E2E8F0;
+      color: #0F172A;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* Visual Data Connection Diagram */
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .flow-node {
+      flex: 1;
+      min-width: 110px;
+      background: #FFFFFF;
+      border: 1.2px solid #94A3B8;
+      border-radius: 9px;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.3;
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .flow-node-dark {
+      background: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .flow-node-accent {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      color: #0C4A6E;
+    }
+
+    .flow-node-green {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .flow-arrow-down {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #0284C7;
+      line-height: 1;
+    }
+
+    .flow-chain {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-left: 3.5px solid #0284C7;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #1E293B;
+    }
+
+    .flow-chain strong {
+      display: block;
+      font-size: 11.5px;
+      color: #0F172A;
+      margin-bottom: 2px;
+    }
+
+    .flow-chain-green { border-left-color: #16A34A; }
+    .flow-chain-amber { border-left-color: #D97706; }
+
+    /* Responsive Sheet Mapping Table */
+    .guide-table-wrap {
+      overflow-x: auto;
+      margin-top: 6px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      min-width: 390px;
+    }
+
+    .guide-table th {
+      background: #1E293B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6px 7px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .guide-table td {
+      padding: 6px 7px;
+      border-top: 1px solid #E2E8F0;
+      vertical-align: top;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .guide-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .guide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .guide-footer-hide {
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+
+    .guide-footer-close {
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -523,6 +818,103 @@
     .text-red { color: var(--danger) !important; }
     .text-orange { color: var(--warning) !important; }
     .text-green { color: var(--success) !important; }
+
+    /* Production Progress Dashboard (Sewing Only) */
+    .prog-sub-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .prog-dash-card {
+      background: var(--surface);
+      border: 1.2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+    }
+
+    .prog-dash-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .prog-chart-grid {
+      display: grid;
+      grid-template-columns: 70px 2px 1fr 82px;
+      gap: 0 8px;
+      align-items: stretch;
+    }
+
+    .prog-labels-col,
+    .prog-bars-col,
+    .prog-values-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .prog-axis-line {
+      background: #64748B;
+      border-radius: 2px;
+    }
+
+    .prog-row-label {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      background: #E2E8F0;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .prog-bar-row {
+      height: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .prog-dash-track {
+      width: 100%;
+      height: 22px;
+      background: #E2E8F0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .prog-dash-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.25s ease;
+    }
+
+    .prog-value-pill {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -650,27 +1042,70 @@
         <button class="btn btn-primary" id="btnSaveActual">Save Actual</button>
       </div>
 
-      <!-- Progress Sub-view -->
+      <!-- Progress Sub-view (Sewing Only Dashboard) -->
       <div id="secProdProgress" class="hidden">
-        <div class="seg-bar">
-          <button class="seg-btn active" data-period="0">All</button>
-          <button class="seg-btn" data-period="1">Today</button>
-          <button class="seg-btn" data-period="2">Week</button>
-          <button class="seg-btn" data-period="3">Month</button>
-        </div>
-        <div class="card">
+        <div class="card" style="padding:12px;">
           <div class="form-row-2col" style="margin-bottom:0;">
-            <select id="prodProgProcess">
-              <option value="">All Processes</option>
-              <option value="Sewing">Sewing</option>
-              <option value="Cutting">Cutting</option>
-            </select>
-            <select id="prodProgModel">
-              <option value="">All Models</option>
-            </select>
+            <div>
+              <label class="field-label" style="text-align:center;" data-en="Date" data-ru="Дата">Date</label>
+              <input type="date" id="prodProgDate" />
+            </div>
+            <div>
+              <label class="field-label" style="text-align:center;" data-en="Model" data-ru="Модель">Model</label>
+              <select id="prodProgModel">
+                <option value="">TOTAL</option>
+              </select>
+            </div>
           </div>
         </div>
-        <div id="prodProgressList"></div>
+
+        <div id="tvProdSubHint" class="prog-sub-hint"></div>
+
+        <!-- Daily Performance Card -->
+        <div class="prog-dash-card">
+          <div class="prog-dash-title" data-en="Daily Performance" data-ru="Дневной показатель">Daily Performance</div>
+          <div class="prog-chart-grid">
+            <div class="prog-labels-col">
+              <div class="prog-row-label" data-en="Plan" data-ru="План">Plan</div>
+              <div class="prog-row-label" data-en="Actual" data-ru="Факт">Actual</div>
+              <div class="prog-row-label" data-en="Progress" data-ru="Прогресс">Progress</div>
+            </div>
+            <div class="prog-axis-line"></div>
+            <div class="prog-bars-col">
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barDailyPlan" class="prog-dash-fill" style="width:0%; background:#3B82F6;"></div></div></div>
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barDailyActual" class="prog-dash-fill" style="width:0%; background:#0EA5E9;"></div></div></div>
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barDailyRate" class="prog-dash-fill" style="width:0%; background:#DC2626;"></div></div></div>
+            </div>
+            <div class="prog-values-col">
+              <div id="valDailyPlan" class="prog-value-pill">0 EA</div>
+              <div id="valDailyActual" class="prog-value-pill">0 EA</div>
+              <div id="valDailyRate" class="prog-value-pill">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Cumulative Card -->
+        <div class="prog-dash-card">
+          <div class="prog-dash-title" data-en="Monthly Cumulative" data-ru="Накопительный за месяц">Monthly Cumulative</div>
+          <div class="prog-chart-grid">
+            <div class="prog-labels-col">
+              <div class="prog-row-label" data-en="Plan" data-ru="План">Plan</div>
+              <div class="prog-row-label" data-en="Actual" data-ru="Факт">Actual</div>
+              <div class="prog-row-label" data-en="Progress" data-ru="Прогресс">Progress</div>
+            </div>
+            <div class="prog-axis-line"></div>
+            <div class="prog-bars-col">
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barMonthlyPlan" class="prog-dash-fill" style="width:0%; background:#3B82F6;"></div></div></div>
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barMonthlyActual" class="prog-dash-fill" style="width:0%; background:#0EA5E9;"></div></div></div>
+              <div class="prog-bar-row"><div class="prog-dash-track"><div id="barMonthlyRate" class="prog-dash-fill" style="width:0%; background:#DC2626;"></div></div></div>
+            </div>
+            <div class="prog-values-col">
+              <div id="valMonthlyPlan" class="prog-value-pill">0 EA</div>
+              <div id="valMonthlyActual" class="prog-value-pill">0 EA</div>
+              <div id="valMonthlyRate" class="prog-value-pill">0%</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <button class="btn btn-outline" id="btnOpenVoid" style="margin-top:6px;">↺ Void Wrong Entry (Restore Stock)</button>
@@ -1043,8 +1478,10 @@
       // Cached module datasets
       bomDivMap: {},
       prodDivMap: {},
-      prodProgressItems: [],
-      prodPeriod: 0,
+      prodSelectedDate: "",
+      prodDailyItems: [],
+      prodMonthlyItems: [],
+      prodLoadSeq: 0,
       qualParts: [],
       qualPartMap: {},
       qualPhotoB64: "",
@@ -1345,12 +1782,28 @@
       document.querySelectorAll("[data-en]").forEach(el => {
         el.textContent = isRu() ? el.getAttribute("data-ru") : el.getAttribute("data-en");
       });
+
+      // Keep Progress dashboard dynamic localized labels synced
+      const progModelEl = document.getElementById("prodProgModel");
+      if (progModelEl && progModelEl.options.length > 0 && progModelEl.options[0].value === "") {
+        progModelEl.options[0].textContent = msg("TOTAL", "ИТОГО");
+      }
+      if (document.getElementById("tvProdSubHint")) {
+        updateProdSubHint();
+      }
+      if (document.getElementById("tvPlanHint")) {
+        updatePlanHint();
+      }
     }
 
     // =========================================================================
     // 5. ADMIN AUTHENTICATION & GUIDE MODAL
     // =========================================================================
-    function showModal(title, htmlContent) {
+    function showModal(title, htmlContent, extraBoxClass = "") {
+      const box = document.querySelector("#modalBackdrop .modal-box");
+      if (box) {
+        box.className = "modal-box" + (extraBoxClass ? " " + extraBoxClass : "");
+      }
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = htmlContent;
       document.getElementById("modalBackdrop").classList.remove("hidden");
@@ -1358,6 +1811,8 @@
 
     function closeModal() {
       document.getElementById("modalBackdrop").classList.add("hidden");
+      const box = document.querySelector("#modalBackdrop .modal-box");
+      if (box) box.className = "modal-box";
     }
 
     function openLoginModal(onSuccess) {
@@ -1488,21 +1943,642 @@
       };
     }
 
-    function openGuideModal() {
-      showModal("AAP Smart Factory Guide", `
-        <div style="font-size:13px; line-height:1.5; color:#334155;">
-          <p><strong>📱 iOS 홈 화면 앱 등록 방법 (Safari):</strong><br/>
-          하단 공유 버튼(⬆️) → <strong>"홈 화면에 추가"</strong>를 누르면 앱처럼 전체 화면으로 실행됩니다.</p>
-          <p><strong>🔓 OPEN 메뉴 (로그인 불필요):</strong><br/>
-          • <strong>Quality:</strong> 바코드 스캔·불량 등록·사진 첨부<br/>
-          • <strong>Working Standard:</strong> 공정별 작업표준서 PDF 조회<br/>
-          • <strong>Inventory:</strong> 바코드 스캔·품번/품명 및 현재고 조회</p>
-          <p><strong>🔒 ADMIN 메뉴 (관리자 로그인 필수):</strong><br/>
-          • <strong>Production:</strong> 생산계획(Sewing 시 BOM 기준 SUB 재고 자동 차감), 실적, 진도율, 오입력 취소(Void)<br/>
-          • <strong>Maintenance:</strong> 설비 고장 수리 등록 및 예비품 재고 차감<br/>
-          • <strong>Part List & BOM:</strong> 예비품 입출고 및 BOM 기준 등록</p>
-        </div>
-      `);
+    const GUIDE_HIDE_KEY = "aap_guide_hidden_date_v1";
+    const GUIDE_SESSION_KEY = "aap_guide_shown_session_v1";
+
+    function showGuideIfNeeded() {
+      try {
+        if (sessionStorage.getItem(GUIDE_SESSION_KEY) === "1") return;
+        const hiddenDate = localStorage.getItem(GUIDE_HIDE_KEY) || "";
+        if (hiddenDate === todayStr()) return;
+        sessionStorage.setItem(GUIDE_SESSION_KEY, "1");
+        openGuideModal();
+      } catch (_) {}
+    }
+
+    function getGuideData(lang) {
+      if (lang === "ko") {
+        return {
+          title: "AAP 웹 앱 가이드 & 데이터 연결 구조",
+          subtitle: "Almaty Autoparts Production • 모바일/PC 웹 버전 상세 매뉴얼 (안드로이드 앱과 동일 DB 공유)",
+          jumpAll: "전체 보기",
+          jumpData: "데이터 연결",
+          jumpSafety: "주의 · 보호",
+          hideToday: "오늘 하루 보지 않기",
+          close: "닫기",
+          cards: [
+            {
+              id: "g_common",
+              badge: "COMMON",
+              badgeClass: "guide-badge-common",
+              title: "접속 방법(PWA) · 화면 전환 · 권한 안내",
+              bullets: [
+                "<strong>홈 화면 앱처럼 설치 (iOS Safari):</strong> 하단 공유 버튼(⬆️) → <strong>\"홈 화면에 추가\"</strong>를 누르면 <span class='guide-code'>manifest.json</span> 설정으로 전체 화면 앱처럼 실행됩니다. (안드로이드 Chrome은 메뉴 → \"홈 화면에 추가\")",
+                "<strong>언어 · 배열 전환:</strong> 홈 상단에서 <span class='guide-code'>ENGLISH | РУССКИЙ</span> 언어와 <span class='guide-code'>GRID (2×4) | SHUFFLE</span> 메뉴 배열을 바꿀 수 있으며 브라우저(<span class='guide-code'>localStorage</span>)에 자동 저장됩니다.",
+                "<strong>OPEN 메뉴 (로그인 불필요):</strong> Quality, Working Standard, Inventory(조회)는 현장 작업자 누구나 즉시 열 수 있습니다. 단, <strong>Inventory 입출고(IN/OUT) 저장</strong>은 관리자 로그인이 필요합니다.",
+                "<strong>ADMIN 메뉴 (관리자 로그인 필수):</strong> Production, Maintenance, Part List, BOM, Setting은 관리자 로그인 후 접근할 수 있습니다.",
+                "<strong>도움말 재확인:</strong> 상단 오른쪽 <span class='guide-code'>?</span> 버튼으로 이 설명서와 데이터 연결 구조를 언제든 다시 열 수 있습니다."
+              ]
+            },
+            {
+              id: "g_data_map",
+              badge: "DATA MAP",
+              badgeClass: "guide-badge-data",
+              title: "전체 데이터 연결 구조 (안드로이드 ↔ 웹 ↔ 시트 ↔ Drive)",
+              customHtml: `
+                <div class="flow-diagram">
+                  <div class="flow-row">
+                    <div class="flow-node flow-node-dark">📱 Android 앱<br/><span style="font-weight:400;font-size:10px;">Kotlin / APK</span></div>
+                    <div class="flow-node flow-node-accent">🌐 Web 브라우저<br/><span style="font-weight:400;font-size:10px;">index.html (GitHub 등)</span></div>
+                  </div>
+                  <div class="flow-arrow-down">▼ 동일한 7개 Web App URL (HTTPS JSON 호출) ▼</div>
+                  <div class="flow-node">⚙️ Google Apps Script 백엔드<br/><span style="font-weight:400;font-size:10px;">POST는 CORS 회피용 <span class="guide-code">text/plain</span> 전송 → 서버 JSON 파싱</span></div>
+                  <div class="flow-arrow-down">▼ 실시간 읽기 / 쓰기 / 상호 연동 ▼</div>
+                  <div class="flow-node flow-node-green">📊 Google Sheets (데이터 DB) &nbsp;+&nbsp; 📁 Google Drive (사진 / PDF)</div>
+                </div>
+                <div class="flow-chain">
+                  <strong>① 생산 ↔ BOM ↔ 자재재고 자동 연동</strong>
+                  • <b>옵션 조회:</b> Production → <span class="guide-code">Production.gs</span> → <span class="guide-code">Bom.gs</span> → BOM <span class="guide-code">RAW</span> 시트(차종·구분)<br/>
+                  • <b>Sewing 계획 저장:</b> <span class="guide-code">Production_Plan</span> 기록 → <span class="guide-code">Bom.gs?action=bom</span>(<span class="guide-code">{Model}_BOM</span> 7열 소요량 합산) → <span class="guide-code">{Model}</span> 재고 시트 <b>SUB 품목 N열 차감</b> + <span class="guide-code">History</span>(<span class="guide-code">PLAN-OUT</span>)<br/>
+                  • <b>오입력 취소(Void):</b> <span class="guide-code">Void.gs</span> → <span class="guide-code">History</span>(<span class="guide-code">VOID-IN/OUT/PLAN</span>) + <span class="guide-code">{Model}</span> N열 원복 + 원거래 <span class="guide-code">[VOIDED]</span>
+                </div>
+                <div class="flow-chain flow-chain-green" style="margin-top:6px;">
+                  <strong>② 설비보전 ↔ 예비품 자동 연동</strong>
+                  • <b>목록 조회:</b> Maintenance → <span class="guide-code">Maintenance.gs</span> → 자체 <span class="guide-code">RAW</span>(설비ID·고장유형) + <span class="guide-code">PartList.gs?action=parts</span>(실시간 재고)<br/>
+                  • <b>수리 저장:</b> <span class="guide-code">Maintenance History</span> 기록 + Drive(<span class="guide-code">PHOTO/Maintenance_PHOTO</span>) 사진 저장 → <span class="guide-code">PartList.gs</span>(<span class="guide-code">POST OUT</span>) 호출 → <span class="guide-code">Consumables_Master</span> <b>AL열 차감</b> + <span class="guide-code">Transaction_Log</span><br/>
+                  • <b>실패 시:</b> 브라우저 큐(<span class="guide-code">aap_maint_queue</span>) 저장 → <span class="guide-code">retryStock</span>으로 동일 TxID 안전 재시도
+                </div>
+                <div class="flow-chain flow-chain-amber" style="margin-top:6px;">
+                  <strong>③ 독립 연동 모듈 (인증 · 품질 · BOM 등록 · 작업표준서)</strong>
+                  • <b>Setting:</b> <span class="guide-code">AdminAuth.gs</span> → <span class="guide-code">Main / Normal</span> 시트 (B=ID, C=PW)<br/>
+                  • <b>Quality:</b> <span class="guide-code">Quality.gs</span> → <span class="guide-code">RAW</span> 조회 → <span class="guide-code">QUALITY</span> + <span class="guide-code">Quality_TxLog</span> + Drive 사진<br/>
+                  • <b>BOM 등록:</b> <span class="guide-code">Bom.gs</span> → <span class="guide-code">RAW</span> 조회 → <span class="guide-code">{Model}</span> + <span class="guide-code">BOM_TxLog</span> + Drive 사진<br/>
+                  • <b>Working Standard:</b> <span class="guide-code">API.WS</span> → 5단계 필터 &amp; PDF 미리보기 URL 로드
+                </div>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead>
+                      <tr><th>모듈</th><th>엔드포인트 (.gs)</th><th>읽는 데이터</th><th>쓰는 시트 / Drive</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><b>Setting</b></td><td><span class="guide-code">API.AUTH</span><br/>(AdminAuth.gs)</td><td>Main, Normal<br/>(3행~, B~C열)</td><td>Normal (신규 B~E열,<br/>PW 변경 C열)</td></tr>
+                      <tr><td><b>Production</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Production.gs)</td><td>Bom.gs (RAW,<br/>{Model}_BOM),<br/>{Model} SUB</td><td>Production_Plan, Actual<br/>(A~J), History(PLAN-OUT),<br/>{Model} N열</td></tr>
+                      <tr><td><b>Void (취소)</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Void.gs)</td><td>History, Plan,<br/>Actual (최근 25건)</td><td>History(VOID-*),<br/>{Model} N열 원복,<br/>원거래 [VOIDED]</td></tr>
+                      <tr><td><b>Inventory</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Inventory.gs)</td><td>C4=\"CAR\" 시트<br/>(B6:N)</td><td>History(A~N),<br/>{Model} N열(비수식)</td></tr>
+                      <tr><td><b>Quality</b></td><td><span class="guide-code">API.QUALITY</span><br/>(Quality.gs)</td><td>RAW (3행~)</td><td>QUALITY(B~L),<br/>Quality_TxLog, Drive 사진</td></tr>
+                      <tr><td><b>Maintenance</b></td><td><span class="guide-code">API.MAINTENANCE</span><br/>(Maintenance.gs)</td><td>RAW(6행~),<br/>PartList.gs(parts)</td><td>Maintenance History(6행~),<br/>Drive Maintenance_PHOTO,<br/>PartList.gs 차감 호출</td></tr>
+                      <tr><td><b>Part List</b></td><td><span class="guide-code">API.PART_LIST</span><br/>(PartList.gs)</td><td>Consumables_Master<br/>(8행~), RAW(3행~)</td><td>Transaction_Log(7행~),<br/>Master AL열(비수식)</td></tr>
+                      <tr><td><b>BOM</b></td><td><span class="guide-code">API.BOM</span><br/>(Bom.gs)</td><td>RAW (옵션),<br/>{Model}_BOM</td><td>{Model}(7열 블록),<br/>BOM_TxLog, Drive 사진</td></tr>
+                      <tr><td><b>Working Std.</b></td><td><span class="guide-code">API.WS</span><br/>(별도 스크립트)</td><td>5단계 필터 &amp;<br/>페이지 목록 JSON</td><td>조회 전용<br/>(PDF URL / 새 창 열기)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="font-size:10.5px; color:#64748B; margin:6px 0 0; line-height:1.35;">
+                  * GitHub 등 정적 호스팅에는 DB가 없으며 <b>index.html / manifest.json</b>만 존재합니다. 따라서 안드로이드 앱과 웹 버전의 모든 저장·조회는 같은 구글 시트에 실시간으로 반영됩니다. (단, 로그인·미처리 큐·TxID 같은 임시 정보는 기기/브라우저별로 따로 저장됨)
+                </p>
+              `
+            },
+            {
+              id: "g_prod",
+              badge: "1. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Production (생산계획 · 실적 · Sewing 진도 · 취소)",
+              bullets: [
+                "<strong>Plan (생산계획):</strong> <strong>Sewing</strong> 계획 저장 시 <span class='guide-code'>Bom.gs</span>에서 품번별 단위 소요량(7열 합산)을 받아 해당 차종 시트 <strong>SUB 자재 재고(N열)</strong>를 자동 차감합니다. (<strong>Cutting</strong>은 목표 수량만 기록, 차감 없음)",
+                "<strong>미매칭 · 부족 알림:</strong> 미등록 품번(Unmatched)이나 마이너스 재고(Negative Stock)가 발생하면 팝업으로 즉시 알려주며, 일부 미차감 또는 BOM 0건이면 상태가 <span class='guide-code'>PARTIAL</span>로 기록됩니다.",
+                "<strong>Actual (실적 등록):</strong> 공정별 실제 생산 수량을 <span class='guide-code'>Production_Actual</span> 시트에 저장합니다.",
+                "<strong>Progress (Sewing 전용 대시보드):</strong> 기간별 선택 없이 <strong>날짜</strong>(당일 기본값, 달력 변경)와 <strong>차종</strong>(BOM 기준, 초기값 <span class='guide-code'>TOTAL</span>) 2개 필터로 <strong>일일 실적(선택일)</strong>과 <strong>월 누적 실적(해당 월 1일 ~ 선택일)</strong>을 한눈에 보여줍니다. (<span class='guide-code'>VOIDED · PENDING · FAILED · REVIEW</span> 상태는 자동 제외)",
+                "<strong>그래프 색상 기준:</strong> 계획(<span style='color:#3B82F6;font-weight:700;'>파랑</span>), 실적(<span style='color:#0EA5E9;font-weight:700;'>하늘</span> / 목표 이상 달성 시 <span style='color:#10B981;font-weight:700;'>초록</span>), 진도율(100%↑ <span style='color:#16A34A;font-weight:700;'>초록</span> · 80~99% <span style='color:#0284C7;font-weight:700;'>파랑</span> · 50~79% <span style='color:#D97706;font-weight:700;'>주황</span> · 50%↓ <span style='color:#DC2626;font-weight:700;'>빨강</span>).",
+                "<strong>↺ Void Wrong Entry (취소/원복):</strong> Inventory / Prod. Plan / Prod. Actual의 <strong>최근 25건</strong>을 조회해 취소합니다. IN 취소로 재고가 마이너스가 되면 자동 차단되며, 취소 후 Progress 화면이 열려 있으면 자동 새로고침됩니다."
+              ]
+            },
+            {
+              id: "g_qual",
+              badge: "2. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Quality (품질 불량 등록 & 사진 첨부)",
+              bullets: [
+                "<strong>바코드 스캔 / 자동 채움:</strong> 카메라 스캔(<span class='guide-code'>html5-qrcode</span>, HTTPS 필수) 또는 품번 입력 시 <span class='guide-code'>RAW</span> 시트 기준으로 <strong>Model · Type · Div</strong>가 자동으로 채워집니다.",
+                "<strong>사진 업로드:</strong> 현장 사진 촬영 시 브라우저 Canvas에서 <strong>최대 1600px / JPEG 82%</strong>로 자동 압축 후 Google Drive에 올리고 <span class='guide-code'>QUALITY</span> 시트(3행~, J열)에 링크를 남깁니다.",
+                "<strong>중복 등록 차단:</strong> 고유 <span class='guide-code'>TxID</span>를 <span class='guide-code'>QUALITY</span> 시트(L열 또는 빈 열) + <span class='guide-code'>Quality_TxLog</span> + 서버 캐시에 교차 검사해 재전송 시 사진/행이 중복되지 않습니다.",
+                "<strong>참고(안드로이드와 차이):</strong> 웹 버전은 <span class='guide-code'>RAW</span> 미등록 품번 입력 시 별도 확인창 없이 Model/Type/Div를 빈 값으로 바로 저장합니다."
+              ]
+            },
+            {
+              id: "g_ws",
+              badge: "3. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Working Standard (공정별 작업표준서)",
+              bullets: [
+                "<strong>5단계 연쇄 필터:</strong> <span class='guide-code'>Model → Div. 1 → Div. 2 → Div. 3 → Process No.</span> 순서로 선택한 뒤 <strong>Open PDF</strong>를 누르면 <span class='guide-code'>API.WS</span>에서 받은 작업표준서 PDF 미리보기가 열립니다.",
+                "<strong>다중 페이지 &amp; 전체 화면:</strong> 여러 장짜리 공정은 <strong>◀ Prev / Next ▶</strong> 버튼으로 넘기고, 글씨가 작으면 <strong>Full Screen ↗</strong> 버튼으로 새 창에서 크게 볼 수 있습니다. (안드로이드 가로모드 자동 숨김 대신 웹은 새 창 링크 제공)"
+              ]
+            },
+            {
+              id: "g_maint",
+              badge: "4. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Maintenance (설비보전 · 수리이력 · 예비품 차감)",
+              bullets: [
+                "<strong>이력 &amp; 사진 저장:</strong> 설비 ID, 고장 유형, 교체 부품, 수량, 수리 사진(<strong>1280px / JPEG 80%</strong>)을 등록하면 <span class='guide-code'>Maintenance History</span> 시트(6행~)와 Drive <span class='guide-code'>PHOTO/Maintenance_PHOTO</span> 폴더에 저장됩니다.",
+                "<strong>예비품 자동 차감:</strong> 부품과 수량(1 이상)을 입력하면 <span class='guide-code'>PartList.gs</span>를 내부 호출해 <span class='guide-code'>Consumables_Master</span> 재고(AL열)를 자동 차감합니다. (수리 기록 시트는 별도 <span class='guide-code'>txId</span>로 중복 저장 방지)",
+                "<strong>미확인 차감 재동기화 큐:</strong> 네트워크 오류 등으로 부품 차감이 확인되지 않으면 브라우저 <span class='guide-code'>aap_maint_queue</span>에 저장되고 하단에 <strong>⚠️ Retry Unconfirmed Stock Sync</strong> 버튼이 나타납니다. 버튼을 눌러 맨 앞 항목부터 동일 <span class='guide-code'>stockTxId</span>로 중복 없이 안전하게 재시도하세요."
+              ]
+            },
+            {
+              id: "g_pl",
+              badge: "5. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Part List (예비품 · 소모품 재고 관리)",
+              bullets: [
+                "<strong>통합 조회:</strong> <span class='guide-code'>Consumables_Master</span>(8행~) 항목을 우선 읽고 <span class='guide-code'>RAW</span>(3행~)에만 있는 추가 품목은 <i>Not tracked in Master</i>(로그 전용)로 합쳐 보여줍니다.",
+                "<strong>입출고 규칙:</strong> <span class='guide-code'>IN / OUT</span> 저장 시 <span class='guide-code'>Transaction_Log</span>(7행~)에 기록하고 비수식 셀인 Master AL열만 갱신합니다. 현재고보다 큰 출고(OUT)는 서버에서 자동 차단됩니다.",
+                "<strong>안전재고 표시:</strong> 현재고가 안전재고(Safety Stock) 이하이면 재고 박스가 <span style='color:#DC2626;font-weight:700;'>빨간색</span>으로 강조됩니다. (별도 팝업 대신 색상과 상태바로 안내)"
+              ]
+            },
+            {
+              id: "g_inv",
+              badge: "6. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Inventory (자재 조회 · 입출고 · 바코드 스캔)",
+              bullets: [
+                "<strong>조회(OPEN) / 저장(ADMIN):</strong> <span class='guide-code'>C4=\"CAR\"</span>인 모든 차종 시트(<span class='guide-code'>B6:N</span>)의 바코드·품번·품명·위치·현재고 조회는 누구나 가능하지만, <strong>IN/OUT 저장</strong>은 관리자 로그인 시에만 실행됩니다.",
+                "<strong>재고 색상 기준:</strong> 0 이하 <span style='color:#DC2626;font-weight:700;'>빨강</span> / 50 미만 <span style='color:#D97706;font-weight:700;'>주황</span> / 50 이상 <span style='color:#16A34A;font-weight:700;'>초록</span>으로 구분됩니다.",
+                "<strong>3단계 안전 커밋:</strong> <span class='guide-code'>History</span> 시트에 <span class='guide-code'>[APPLYING]</span> 선기록 → 비수식 N열 갱신 → 태그 제거 순서로 처리되어 중단 재시도 시에도 3방향 검증으로 중복 차감을 막습니다. 오입력은 Production의 Void 기능으로 복구하세요."
+              ]
+            },
+            {
+              id: "g_bom",
+              badge: "7. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "BOM (자재명세서 신규 등록)",
+              bullets: [
+                "<strong>7개 좌석 위치별 소요량 등록:</strong> <span class='guide-code'>RAW</span> 시트에서 불러온 Model · Division · Type · Unit과 좌석 위치(FRT CUSH LH ~ REAR BACK RH), 품명, 소요량을 입력해 저장합니다.",
+                "<strong>사진 &amp; 중복 방지:</strong> 사진(<strong>1920px / JPEG 78%</strong>)은 Drive 지정 폴더에 올라가고 <span class='guide-code'>{Model}</span> 시트와 <span class='guide-code'>BOM_TxLog</span>(<span class='guide-code'>TxID</span> 기준 중복 차단)에 기록됩니다.",
+                "<strong>생산 연동 참고:</strong> Sewing 계획 자동 차감 시에는 <span class='guide-code'>Bom.gs</span>가 <span class='guide-code'>{Model}_BOM</span>(없으면 <span class='guide-code'>{Model}</span>) 시트의 D열 품번과 7열 소요량을 합산해 사용합니다."
+              ]
+            },
+            {
+              id: "g_setting",
+              badge: "8. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Setting (관리자 계정 & 웹 버전 업데이트)",
+              bullets: [
+                "<strong>권한 검증:</strong> <span class='guide-code'>AdminAuth.gs</span>가 스프레드시트의 <span class='guide-code'>Main</span> / <span class='guide-code'>Normal</span> 시트(3행~, B=ID, C=PW)를 확인해 <strong>MAIN</strong> 또는 <strong>NORMAL</strong> 세션을 부여합니다.",
+                "<strong>계정 관리:</strong> MAIN 관리자는 일반 관리자 등록(B~E열) 및 비밀번호 변경 가능, NORMAL 관리자는 본인 비밀번호만 변경 가능합니다.",
+                "<strong>업데이트 방식:</strong> 안드로이드 앱은 <span class='guide-code'>Quality.gs?action=version</span>을 통한 APK 업데이트를 쓰지만, 웹 버전은 호스팅 서버의 <span class='guide-code'>index.html</span> 파일 교체만으로 즉시 업데이트됩니다."
+              ]
+            },
+            {
+              id: "g_safety",
+              badge: "SAFETY",
+              badgeClass: "guide-badge-safety",
+              title: "데이터 보호 수칙 & 웹 사용 주의사항",
+              bullets: [
+                "<strong>버튼 연타 · 중복 방지:</strong> 저장 중에는 버튼이 자동 비활성화되며, 동일 내용 재시도 시 브라우저 <span class='guide-code'>localStorage</span>의 <span class='guide-code'>TxID</span>가 재사용되어 서버에서 한 번만 반영됩니다.",
+                "<strong>구글 시트 수식 셀 보호:</strong> 재고 시트 <span class='guide-code'>N열</span>과 <span class='guide-code'>Consumables_Master AL열</span>에 수식이 걸린 셀은 덮어쓰지 않고 자동 보호합니다.",
+                "<strong>REVIEW 상태 주의:</strong> 중단된 Sewing 계획 복구 중 시트 재고를 수기로 고친 흔적이 발견되면 <span class='guide-code'>REVIEW</span>로 전환됩니다. 이 경우 구글 시트 실제 재고부터 먼저 확인해 주세요.",
+                "<strong>브라우저 저장소(캐시 삭제 주의):</strong> 로그인 정보, 미처리 재고 큐(<span class='guide-code'>aap_maint_queue</span>), 대기 <span class='guide-code'>TxID</span>는 기기/브라우저별로 따로 저장됩니다. 인터넷 사용 기록/캐시를 지우기 전에 반드시 미처리 동기화 버튼이 없는지 확인하세요.",
+                "<strong>카메라 스캔(HTTPS 필수):</strong> iOS Safari 및 Android Chrome 보안 정책상 <span class='guide-code'>https://</span> 주소와 카메라 권한 허용 상태에서만 바코드 스캔이 작동합니다."
+              ]
+            }
+          ]
+        };
+      }
+
+      if (lang === "ru") {
+        return {
+          title: "Руководство по веб-приложению AAP и связи данных",
+          subtitle: "Almaty Autoparts Production • Подробная инструкция для браузера (общая БД с Android)",
+          jumpAll: "Все разделы",
+          jumpData: "Связи данных",
+          jumpSafety: "Защита · Советы",
+          hideToday: "Не показывать сегодня",
+          close: "Закрыть",
+          cards: [
+            {
+              id: "g_common",
+              badge: "ОБЩЕЕ",
+              badgeClass: "guide-badge-common",
+              title: "Установка PWA, вид меню и права доступа",
+              bullets: [
+                "<strong>Добавить на экран «Домой» (iOS Safari):</strong> нажмите «Поделиться» (⬆️) → <strong>«На экран «Домой»»</strong>. Благодаря <span class='guide-code'>manifest.json</span> сайт откроется на весь экран как приложение.",
+                "<strong>Язык и вид меню:</strong> вверху главного экрана переключаются <span class='guide-code'>ENGLISH | РУССКИЙ</span> и <span class='guide-code'>СЕТКА (2×4) | КАРТОЧКИ</span>; выбор сохраняется в браузере (<span class='guide-code'>localStorage</span>).",
+                "<strong>Разделы OPEN (без входа):</strong> Quality, Working Standard и просмотр Inventory доступны всем. <strong>Сохранение IN/OUT в Inventory</strong> требует входа администратора.",
+                "<strong>Разделы ADMIN (требуется вход):</strong> Production, Maintenance, Part List, BOM и Setting.",
+                "<strong>Справка:</strong> кнопка <span class='guide-code'>?</span> вверху справа открывает это руководство в любое время."
+              ]
+            },
+            {
+              id: "g_data_map",
+              badge: "СВЯЗИ ДАННЫХ",
+              badgeClass: "guide-badge-data",
+              title: "Архитектура и связи данных (Android ↔ Web ↔ Таблицы ↔ Drive)",
+              customHtml: `
+                <div class="flow-diagram">
+                  <div class="flow-row">
+                    <div class="flow-node flow-node-dark">📱 Android APK<br/><span style="font-weight:400;font-size:10px;">Kotlin</span></div>
+                    <div class="flow-node flow-node-accent">🌐 Web-браузер<br/><span style="font-weight:400;font-size:10px;">index.html (GitHub и др.)</span></div>
+                  </div>
+                  <div class="flow-arrow-down">▼ Одни и те же 7 URL Apps Script (HTTPS JSON) ▼</div>
+                  <div class="flow-node">⚙️ Сервер Google Apps Script<br/><span style="font-weight:400;font-size:10px;">POST через <span class="guide-code">text/plain</span> для обхода CORS → JSON.parse</span></div>
+                  <div class="flow-arrow-down">▼ Синхронное чтение / запись / связь модулей ▼</div>
+                  <div class="flow-node flow-node-green">📊 Google Таблицы (БД) &nbsp;+&nbsp; 📁 Google Drive (Фото / PDF)</div>
+                </div>
+                <div class="flow-chain">
+                  <strong>① Production ↔ BOM ↔ Склад (Inventory)</strong>
+                  • <b>Списки:</b> Production → <span class="guide-code">Production.gs</span> → <span class="guide-code">Bom.gs</span> → лист <span class="guide-code">RAW</span><br/>
+                  • <b>План Sewing:</b> запись в <span class="guide-code">Production_Plan</span> → <span class="guide-code">Bom.gs?action=bom</span> (сумма 7 колонок в <span class="guide-code">{Model}_BOM</span>) → списание <b>SUB в колонке N</b> листа <span class="guide-code">{Model}</span> + <span class="guide-code">History</span>(<span class="guide-code">PLAN-OUT</span>)<br/>
+                  • <b>Отмена (Void):</b> <span class="guide-code">Void.gs</span> → <span class="guide-code">History</span>(<span class="guide-code">VOID-IN/OUT/PLAN</span>) + возврат колонки N + метка <span class="guide-code">[VOIDED]</span>
+                </div>
+                <div class="flow-chain flow-chain-green" style="margin-top:6px;">
+                  <strong>② Maintenance ↔ Part List (Запчасти)</strong>
+                  • <b>Загрузка:</b> <span class="guide-code">Maintenance.gs</span> → свой <span class="guide-code">RAW</span> (ID, тип поломки) + <span class="guide-code">PartList.gs?action=parts</span><br/>
+                  • <b>Сохранение:</b> <span class="guide-code">Maintenance History</span> + Drive(<span class="guide-code">PHOTO/Maintenance_PHOTO</span>) → вызов <span class="guide-code">PartList.gs</span>(<span class="guide-code">OUT</span>) → списание <b>колонки AL</b> в <span class="guide-code">Consumables_Master</span> + <span class="guide-code">Transaction_Log</span><br/>
+                  • <b>При сбое сети:</b> очередь <span class="guide-code">aap_maint_queue</span> → повтор <span class="guide-code">retryStock</span> с тем же TxID
+                </div>
+                <div class="flow-chain flow-chain-amber" style="margin-top:6px;">
+                  <strong>③ Отдельные модули</strong>
+                  • <b>Setting:</b> <span class="guide-code">AdminAuth.gs</span> → листы <span class="guide-code">Main / Normal</span> (B=ID, C=PW)<br/>
+                  • <b>Quality:</b> <span class="guide-code">Quality.gs</span> → <span class="guide-code">RAW</span> → <span class="guide-code">QUALITY</span> + <span class="guide-code">Quality_TxLog</span> + Drive фото<br/>
+                  • <b>BOM:</b> <span class="guide-code">Bom.gs</span> → <span class="guide-code">RAW</span> → <span class="guide-code">{Model}</span> + <span class="guide-code">BOM_TxLog</span> + Drive фото<br/>
+                  • <b>Working Standard:</b> <span class="guide-code">API.WS</span> → 5 фильтров и ссылки на PDF
+                </div>
+                <div class="guide-table-wrap">
+                  <table class="guide-table">
+                    <thead>
+                      <tr><th>Модуль</th><th>API (.gs)</th><th>Чтение</th><th>Запись / Drive</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><b>Setting</b></td><td><span class="guide-code">API.AUTH</span></td><td>Main, Normal (стр. 3+)</td><td>Normal (B~E / C)</td></tr>
+                      <tr><td><b>Production</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Production.gs)</td><td>Bom.gs (RAW, BOM),<br/>{Model} SUB</td><td>Plan, Actual (A~J),<br/>History, {Model} N</td></tr>
+                      <tr><td><b>Void</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Void.gs)</td><td>History, Plan, Actual<br/>(посл. 25 записей)</td><td>VOID-*, возврат N,<br/>метка [VOIDED]</td></tr>
+                      <tr><td><b>Inventory</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Inventory.gs)</td><td>Листы C4=\"CAR\"<br/>(B6:N)</td><td>History(A~N),<br/>колонка N (без формул)</td></tr>
+                      <tr><td><b>Quality</b></td><td><span class="guide-code">API.QUALITY</span></td><td>RAW (стр. 3+)</td><td>QUALITY(B~L),<br/>Quality_TxLog, Drive</td></tr>
+                      <tr><td><b>Maintenance</b></td><td><span class="guide-code">API.MAINTENANCE</span></td><td>RAW (6+),<br/>PartList.gs(parts)</td><td>Maintenance History(6+),<br/>Maintenance_PHOTO, OUT</td></tr>
+                      <tr><td><b>Part List</b></td><td><span class="guide-code">API.PART_LIST</span></td><td>Consumables_Master<br/>(8+), RAW (3+)</td><td>Transaction_Log(7+),<br/>Master AL (без формул)</td></tr>
+                      <tr><td><b>BOM</b></td><td><span class="guide-code">API.BOM</span></td><td>RAW, {Model}_BOM</td><td>{Model}(7 кол.),<br/>BOM_TxLog, Drive</td></tr>
+                      <tr><td><b>Working Std.</b></td><td><span class="guide-code">API.WS</span></td><td>JSON фильтров и PDF</td><td>Только просмотр</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="font-size:10.5px; color:#64748B; margin:6px 0 0; line-height:1.35;">
+                  * На хостинге GitHub хранятся только файлы интерфейса (<span class="guide-code">index.html</span> / <span class="guide-code">manifest.json</span>). База данных полностью общая с Android-приложением. Сессия, очередь ТО и TxID хранятся локально в каждом браузере.
+                </p>
+              `
+            },
+            {
+              id: "g_prod",
+              badge: "1. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Production (План · Факт · Пошив · Отмена)",
+              bullets: [
+                "<strong>Plan:</strong> план <strong>Sewing</strong> запрашивает нормы из <span class='guide-code'>Bom.gs</span> и списывает детали <strong>SUB (колонка N)</strong>. План <strong>Cutting</strong> только фиксирует цель без списания.",
+                "<strong>Отчет о списании:</strong> при ненайденных артикулах или уходе в минус выводится предупреждение; частичное списание получает статус <span class='guide-code'>PARTIAL</span>.",
+                "<strong>Actual:</strong> запись фактического выпуска в <span class='guide-code'>Production_Actual</span>.",
+                "<strong>Progress (только Sewing):</strong> 2 фильтра — <strong>Дата</strong> (по умолчанию сегодня) и <strong>Модель</strong> (по умолчанию <span class='guide-code'>ИТОГО</span>). Показываются <strong>Дневной</strong> (выбранный день) и <strong>Месячный накопительный</strong> (с 1-го числа по выбранный день). Статусы <span class='guide-code'>VOIDED/PENDING/FAILED/REVIEW</span> исключаются.",
+                "<strong>Цвета графиков:</strong> План (<span style='color:#3B82F6;font-weight:700;'>синий</span>), Факт (<span style='color:#0EA5E9;font-weight:700;'>голубой</span> / при выполнении <span style='color:#10B981;font-weight:700;'>зеленый</span>), Прогресс (100%↑ <span style='color:#16A34A;font-weight:700;'>зел.</span> · 80–99% <span style='color:#0284C7;font-weight:700;'>син.</span> · 50–79% <span style='color:#D97706;font-weight:700;'>ор.</span> · &lt;50% <span style='color:#DC2626;font-weight:700;'>кр.</span>).",
+                "<strong>↺ Void Wrong Entry:</strong> отмена последних <strong>25 записей</strong> (Inventory / Plan / Actual) с автоматическим возвратом остатка и обновлением вкладки Progress."
+              ]
+            },
+            {
+              id: "g_qual",
+              badge: "2. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Quality (Брак и фотофиксация)",
+              bullets: [
+                "<strong>Скан штрихкода:</strong> <span class='guide-code'>html5-qrcode</span> (нужен HTTPS) или ввод артикула автоматически подставляют Model, Type и Div из <span class='guide-code'>RAW</span>.",
+                "<strong>Фото:</strong> сжимается до <strong>1600px / JPEG 82%</strong>, загружается в Drive, ссылка пишется в <span class='guide-code'>QUALITY</span> (стр. 3+, кол. J).",
+                "<strong>Защита от дублей:</strong> <span class='guide-code'>TxID</span> проверяется в <span class='guide-code'>QUALITY</span> + <span class='guide-code'>Quality_TxLog</span> + кэше сервера. (В веб-версии незарегистрированный артикул сохраняется без окна подтверждения.)"
+              ]
+            },
+            {
+              id: "g_ws",
+              badge: "3. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Working Standard (Рабочие стандарты PDF)",
+              bullets: [
+                "<strong>5 фильтров:</strong> <span class='guide-code'>Model → Div. 1 → Div. 2 → Div. 3 → Process No.</span> → кнопка <strong>Open PDF</strong> (данные из <span class='guide-code'>API.WS</span>).",
+                "<strong>Навигация:</strong> кнопки <strong>◀ Prev / Next ▶</strong> для многостраничных стандартов и <strong>Full Screen ↗</strong> для открытия в новой вкладке."
+              ]
+            },
+            {
+              id: "g_maint",
+              badge: "4. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Maintenance (Ремонт оборудования и списание запчастей)",
+              bullets: [
+                "<strong>Запись и фото:</strong> фото сжимается до <strong>1280px / JPEG 80%</strong> и сохраняется в Drive <span class='guide-code'>PHOTO/Maintenance_PHOTO</span>, запись — в <span class='guide-code'>Maintenance History</span> (стр. 6+).",
+                "<strong>Автосписание:</strong> при указании детали вызывается <span class='guide-code'>PartList.gs</span> (OUT в <span class='guide-code'>Consumables_Master AL</span>).",
+                "<strong>Очередь повторов:</strong> при ошибке связи списание сохраняется в <span class='guide-code'>aap_maint_queue</span>; кнопка <strong>⚠️ Retry Unconfirmed Stock Sync</strong> безопасно повторяет первую запись по тому же <span class='guide-code'>stockTxId</span>."
+              ]
+            },
+            {
+              id: "g_pl",
+              badge: "5. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Part List (Склад запчастей и расходников)",
+              bullets: [
+                "<strong>Справочник:</strong> объединяет <span class='guide-code'>Consumables_Master</span> (стр. 8+) и доп. позиции из <span class='guide-code'>RAW</span> (только журнал).",
+                "<strong>Операции IN/OUT:</strong> запись в <span class='guide-code'>Transaction_Log</span> (стр. 7+), обновление колонки AL (без формул), запрет списания больше остатка.",
+                "<strong>Мин. запас:</strong> при остатке ≤ Safety Stock ячейка подсвечивается <span style='color:#DC2626;font-weight:700;'>красным</span> (без всплывающего окна)."
+              ]
+            },
+            {
+              id: "g_inv",
+              badge: "6. OPEN",
+              badgeClass: "guide-badge-open",
+              title: "Inventory (Склад материалов и штрихкод)",
+              bullets: [
+                "<strong>Доступ:</strong> просмотр листов с <span class='guide-code'>C4=\"CAR\"</span> открыт всем (OPEN), сохранение <strong>IN/OUT</strong> — только администраторам.",
+                "<strong>Цвета остатка:</strong> ≤0 <span style='color:#DC2626;font-weight:700;'>красный</span> / &lt;50 <span style='color:#D97706;font-weight:700;'>оранжевый</span> / ≥50 <span style='color:#16A34A;font-weight:700;'>зеленый</span>.",
+                "<strong>3-фазная запись:</strong> <span class='guide-code'>[APPLYING]</span> в <span class='guide-code'>History</span> → обновление N → снятие тега (защита от двойного списания и защита формул)."
+              ]
+            },
+            {
+              id: "g_bom",
+              badge: "7. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "BOM (Регистрация спецификации)",
+              bullets: [
+                "Выбор Model, Division, Type, Unit и 1 из 7 позиций сиденья (FRT CUSH LH ~ REAR BACK RH), загрузка фото (<strong>1920px / JPEG 78%</strong>) в Drive, запись в <span class='guide-code'>{Model}</span> и <span class='guide-code'>BOM_TxLog</span>.",
+                "При автосписании плана Sewing читается лист <span class='guide-code'>{Model}_BOM</span> (или <span class='guide-code'>{Model}</span>)."
+              ]
+            },
+            {
+              id: "g_setting",
+              badge: "8. ADMIN",
+              badgeClass: "guide-badge-admin",
+              title: "Setting (Аккаунты и обновления)",
+              bullets: [
+                "Проверка учетных записей через <span class='guide-code'>AdminAuth.gs</span> (<span class='guide-code'>Main / Normal</span>, стр. 3+). MAIN добавляет/меняет пароли обычных админов, NORMAL меняет только свой пароль.",
+                "Веб-версия обновляется заменой <span class='guide-code'>index.html</span> на хостинге (без APK)."
+              ]
+            },
+            {
+              id: "g_safety",
+              badge: "ЗАЩИТА",
+              badgeClass: "guide-badge-safety",
+              title: "Защита данных и важные нюансы веб-версии",
+              bullets: [
+                "<strong>Защита от дублей (TxID):</strong> кнопки блокируются на время сохранения; при повторе используется тот же <span class='guide-code'>TxID</span> из <span class='guide-code'>localStorage</span>.",
+                "<strong>Защита формул:</strong> ячейки с формулами в колонках <span class='guide-code'>N</span> и <span class='guide-code'>AL</span> не перезаписываются.",
+                "<strong>Статус REVIEW:</strong> при обнаружении ручной правки остатков во время восстановления план получает статус <span class='guide-code'>REVIEW</span> — сначала проверьте таблицу вручную.",
+                "<strong>Очистка кэша браузера:</strong> не очищайте данные сайта, пока видна кнопка повторной синхронизации <span class='guide-code'>aap_maint_queue</span>.",
+                "<strong>Камера и HTTPS:</strong> сканер штрихкодов работает только по <span class='guide-code'>https://</span> при разрешенном доступе к камере."
+              ]
+            }
+          ]
+        };
+      }
+
+      // Default: English
+      return {
+        title: "AAP Web App Guide & Data Flow Map",
+        subtitle: "Almaty Autoparts Production • Full Browser Manual (Shares live Google Sheets DB with Android)",
+        jumpAll: "All Sections",
+        jumpData: "Data Map",
+        jumpSafety: "Safety & Tips",
+        hideToday: "Don't show today",
+        close: "Close",
+        cards: [
+          {
+            id: "g_common",
+            badge: "COMMON",
+            badgeClass: "guide-badge-common",
+            title: "PWA Install, Layout Switcher & Access Roles",
+            bullets: [
+              "<strong>Install as Full-Screen App (iOS Safari):</strong> Tap Share (⬆️) → <strong>\"Add to Home Screen\"</strong>. Uses <span class='guide-code'>manifest.json</span> for standalone full-screen launch. (Android Chrome: Menu → \"Add to Home screen\")",
+              "<strong>Language &amp; Menu Mode:</strong> Switch <span class='guide-code'>ENGLISH | РУССКИЙ</span> and <span class='guide-code'>GRID (2×4) | SHUFFLE</span> at top of Home; preferences persist in browser <span class='guide-code'>localStorage</span>.",
+              "<strong>OPEN Modules (No Login):</strong> Quality, Working Standard, and Inventory lookup are open to all operators. <strong>Saving Inventory IN/OUT</strong> requires Admin login.",
+              "<strong>ADMIN Modules (Login Required):</strong> Production, Maintenance, Part List, BOM, and Setting require Admin login.",
+              "<strong>Reopen Anytime:</strong> Tap <span class='guide-code'>?</span> at top-right to open this manual and data connection map anytime."
+            ]
+          },
+          {
+            id: "g_data_map",
+            badge: "DATA MAP",
+            badgeClass: "guide-badge-data",
+            title: "End-to-End Data Architecture (Android ↔ Web ↔ Sheets ↔ Drive)",
+            customHtml: `
+              <div class="flow-diagram">
+                <div class="flow-row">
+                  <div class="flow-node flow-node-dark">📱 Android App<br/><span style="font-weight:400;font-size:10px;">Kotlin / APK</span></div>
+                  <div class="flow-node flow-node-accent">🌐 Web Browser<br/><span style="font-weight:400;font-size:10px;">index.html (GitHub etc.)</span></div>
+                </div>
+                <div class="flow-arrow-down">▼ Same 7 Apps Script Web App URLs (HTTPS JSON) ▼</div>
+                <div class="flow-node">⚙️ Google Apps Script Backend<br/><span style="font-weight:400;font-size:10px;">POST uses <span class="guide-code">text/plain</span> (CORS-safe) → server JSON.parse</span></div>
+                <div class="flow-arrow-down">▼ Live Read / Write / Cross-Script Calls ▼</div>
+                <div class="flow-node flow-node-green">📊 Google Sheets (Database) &nbsp;+&nbsp; 📁 Google Drive (Photos / PDFs)</div>
+              </div>
+              <div class="flow-chain">
+                <strong>① Production ↔ BOM ↔ Inventory Pipeline</strong>
+                • <b>Options:</b> Production → <span class="guide-code">Production.gs</span> → <span class="guide-code">Bom.gs</span> → <span class="guide-code">RAW</span> sheet (models &amp; divisions)<br/>
+                • <b>Sewing Plan Save:</b> logs <span class="guide-code">Production_Plan</span> → fetches <span class="guide-code">Bom.gs?action=bom</span> (sums 7 cols in <span class="guide-code">{Model}_BOM</span>) → deducts <b>SUB stock (Col N)</b> in <span class="guide-code">{Model}</span> + logs <span class="guide-code">History</span>(<span class="guide-code">PLAN-OUT</span>)<br/>
+                • <b>Void / Reverse:</b> <span class="guide-code">Void.gs</span> → logs <span class="guide-code">VOID-IN/OUT/PLAN</span> in <span class="guide-code">History</span> + restores Col N + tags <span class="guide-code">[VOIDED]</span>
+              </div>
+              <div class="flow-chain flow-chain-green" style="margin-top:6px;">
+                <strong>② Maintenance ↔ Part List Pipeline</strong>
+                • <b>Load:</b> <span class="guide-code">Maintenance.gs</span> → local <span class="guide-code">RAW</span> (Equip ID, Failure Type) + <span class="guide-code">PartList.gs?action=parts</span><br/>
+                • <b>Save:</b> logs <span class="guide-code">Maintenance History</span> + Drive(<span class="guide-code">PHOTO/Maintenance_PHOTO</span>) → calls <span class="guide-code">PartList.gs</span>(<span class="guide-code">POST OUT</span>) → deducts <b>Col AL</b> in <span class="guide-code">Consumables_Master</span> + <span class="guide-code">Transaction_Log</span><br/>
+                • <b>On Failure:</b> queued in <span class="guide-code">aap_maint_queue</span> → safe <span class="guide-code">retryStock</span> with same TxID
+              </div>
+              <div class="flow-chain flow-chain-amber" style="margin-top:6px;">
+                <strong>③ Direct Module Connections</strong>
+                • <b>Setting:</b> <span class="guide-code">AdminAuth.gs</span> → <span class="guide-code">Main / Normal</span> sheets (B=ID, C=PW)<br/>
+                • <b>Quality:</b> <span class="guide-code">Quality.gs</span> → <span class="guide-code">RAW</span> → <span class="guide-code">QUALITY</span> + <span class="guide-code">Quality_TxLog</span> + Drive photo<br/>
+                • <b>BOM Entry:</b> <span class="guide-code">Bom.gs</span> → <span class="guide-code">RAW</span> → <span class="guide-code">{Model}</span> + <span class="guide-code">BOM_TxLog</span> + Drive photo<br/>
+                • <b>Working Standard:</b> <span class="guide-code">API.WS</span> → 5-level filters &amp; PDF preview URLs
+              </div>
+              <div class="guide-table-wrap">
+                <table class="guide-table">
+                  <thead>
+                    <tr><th>Module</th><th>Endpoint (.gs)</th><th>Reads From</th><th>Writes To / Drive</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>Setting</b></td><td><span class="guide-code">API.AUTH</span></td><td>Main, Normal (Row 3+)</td><td>Normal (B~E / Col C)</td></tr>
+                    <tr><td><b>Production</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Production.gs)</td><td>Bom.gs (RAW, BOM),<br/>{Model} SUB</td><td>Plan, Actual (A~J),<br/>History, {Model} Col N</td></tr>
+                    <tr><td><b>Void</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Void.gs)</td><td>History, Plan, Actual<br/>(latest 25 rows)</td><td>VOID-*, Col N restore,<br/>[VOIDED] tag</td></tr>
+                    <tr><td><b>Inventory</b></td><td><span class="guide-code">API.INVENTORY</span><br/>(Inventory.gs)</td><td>C4=\"CAR\" sheets<br/>(B6:N)</td><td>History (A~N),<br/>Col N (non-formula)</td></tr>
+                    <tr><td><b>Quality</b></td><td><span class="guide-code">API.QUALITY</span></td><td>RAW (Row 3+)</td><td>QUALITY (B~L),<br/>Quality_TxLog, Drive</td></tr>
+                    <tr><td><b>Maintenance</b></td><td><span class="guide-code">API.MAINTENANCE</span></td><td>RAW (Row 6+),<br/>PartList.gs (parts)</td><td>Maintenance History (6+),<br/>Maintenance_PHOTO, OUT</td></tr>
+                    <tr><td><b>Part List</b></td><td><span class="guide-code">API.PART_LIST</span></td><td>Consumables_Master<br/>(8+), RAW (3+)</td><td>Transaction_Log (7+),<br/>Master Col AL (non-formula)</td></tr>
+                    <tr><td><b>BOM</b></td><td><span class="guide-code">API.BOM</span></td><td>RAW, {Model}_BOM</td><td>{Model} (7-col block),<br/>BOM_TxLog, Drive</td></tr>
+                    <tr><td><b>Working Std.</b></td><td><span class="guide-code">API.WS</span></td><td>Filter &amp; PDF JSON</td><td>Read-only viewer</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:10.5px; color:#64748B; margin:6px 0 0; line-height:1.35;">
+                * Static hosting (e.g. GitHub Pages) stores only <span class="guide-code">index.html</span> and <span class="guide-code">manifest.json</span>—no database. All live records are shared with Android via Google Sheets. Session, maintenance retry queue, and pending TxIDs live locally per browser.
+              </p>
+            `
+          },
+          {
+            id: "g_prod",
+            badge: "1. ADMIN",
+            badgeClass: "guide-badge-admin",
+            title: "Production (Plan · Actual · Sewing Dashboard · Void)",
+            bullets: [
+              "<strong>Plan:</strong> Saving a <strong>Sewing</strong> plan pulls aggregated BOM usage from <span class='guide-code'>Bom.gs</span> and auto-deducts <strong>SUB parts (Col N)</strong> from the model's Inventory sheet. (<strong>Cutting</strong> records target qty only.)",
+              "<strong>Deduction Alerts:</strong> Unmatched BOM items and negative stock shortages show immediately; missing/unmatched items mark the plan <span class='guide-code'>PARTIAL</span>.",
+              "<strong>Actual:</strong> Saves actual output into <span class='guide-code'>Production_Actual</span>.",
+              "<strong>Progress (Sewing Only):</strong> Two filters — <strong>Date</strong> (defaults to today) and <strong>Model</strong> (defaults to <span class='guide-code'>TOTAL</span>). Displays <strong>Daily Performance</strong> (selected day) and <strong>Monthly Cumulative</strong> (1st of month through selected day), excluding <span class='guide-code'>VOIDED / PENDING / FAILED / REVIEW</span> rows.",
+              "<strong>Bar Colors:</strong> Plan (<span style='color:#3B82F6;font-weight:700;'>blue</span>), Actual (<span style='color:#0EA5E9;font-weight:700;'>sky</span> / <span style='color:#10B981;font-weight:700;'>green</span> when met), Rate (100%+ <span style='color:#16A34A;font-weight:700;'>green</span> · 80–99% <span style='color:#0284C7;font-weight:700;'>blue</span> · 50–79% <span style='color:#D97706;font-weight:700;'>orange</span> · &lt;50% <span style='color:#DC2626;font-weight:700;'>red</span>).",
+              "<strong>↺ Void Wrong Entry:</strong> Lists the latest <strong>25</strong> Inventory / Plan / Actual entries, reverses deducted stock, blocks IN voids that would drop below 0, and refreshes Progress automatically when open."
+            ]
+          },
+          {
+            id: "g_qual",
+            badge: "2. OPEN",
+            badgeClass: "guide-badge-open",
+            title: "Quality (Defect Log & Photo Upload)",
+            bullets: [
+              "<strong>Scan &amp; Auto-fill:</strong> Camera scan (<span class='guide-code'>html5-qrcode</span>, HTTPS required) or Part No. input fills Model, Type, and Div from <span class='guide-code'>RAW</span>.",
+              "<strong>Photo Upload:</strong> Resizes on Canvas to <strong>1600px / JPEG 82%</strong>, uploads to Drive, and writes the link into <span class='guide-code'>QUALITY</span> (Row 3+, Col J).",
+              "<strong>Duplicate Guard:</strong> Checks <span class='guide-code'>TxID</span> across <span class='guide-code'>QUALITY</span> + <span class='guide-code'>Quality_TxLog</span> + server cache. (Web saves unregistered Part Nos. directly without a confirmation modal.)"
+            ]
+          },
+          {
+            id: "g_ws",
+            badge: "3. OPEN",
+            badgeClass: "guide-badge-open",
+            title: "Working Standard (Process PDFs)",
+            bullets: [
+              "<strong>5-Step Cascade:</strong> Select <span class='guide-code'>Model → Div. 1 → Div. 2 → Div. 3 → Process No.</span> and tap <strong>Open PDF</strong> (served by <span class='guide-code'>API.WS</span>).",
+              "<strong>Multi-Page &amp; Full Screen:</strong> Navigate with <strong>◀ Prev / Next ▶</strong> and tap <strong>Full Screen ↗</strong> to open the PDF in a new tab."
+            ]
+          },
+          {
+            id: "g_maint",
+            badge: "4. ADMIN",
+            badgeClass: "guide-badge-admin",
+            title: "Maintenance (Repair Log & Spare Deduction)",
+            bullets: [
+              "<strong>Log &amp; Photo:</strong> Compresses photos to <strong>1280px / JPEG 80%</strong> into Drive <span class='guide-code'>PHOTO/Maintenance_PHOTO</span> and writes repair rows to <span class='guide-code'>Maintenance History</span> (Row 6+).",
+              "<strong>Auto-Deduction:</strong> Calls <span class='guide-code'>PartList.gs</span> to deduct used spare qty from <span class='guide-code'>Consumables_Master</span> Col AL.",
+              "<strong>Retry Queue:</strong> If deduction confirmation fails, items queue in <span class='guide-code'>aap_maint_queue</span>; tap <strong>⚠️ Retry Unconfirmed Stock Sync</strong> to safely retry the oldest item using the same <span class='guide-code'>stockTxId</span>."
+            ]
+          },
+          {
+            id: "g_pl",
+            badge: "5. ADMIN",
+            badgeClass: "guide-badge-admin",
+            title: "Part List (Consumables & Spare Stock)",
+            bullets: [
+              "<strong>Combined Master:</strong> Reads <span class='guide-code'>Consumables_Master</span> (Row 8+) and merges extra <span class='guide-code'>RAW</span> items (Row 3+, log-only).",
+              "<strong>IN/OUT Rules:</strong> Logs to <span class='guide-code'>Transaction_Log</span> (Row 7+), updates non-formula Col AL, and blocks OUT exceeding current stock.",
+              "<strong>Safety Stock Highlight:</strong> Stock turns <span style='color:#DC2626;font-weight:700;'>red</span> when at or below Safety Stock (shown via color/status bar rather than a separate popup)."
+            ]
+          },
+          {
+            id: "g_inv",
+            badge: "6. OPEN",
+            badgeClass: "guide-badge-open",
+            title: "Inventory (Material Lookup, Scan & IN/OUT)",
+            bullets: [
+              "<strong>Roles:</strong> Viewing &amp; scanning sheets where <span class='guide-code'>C4=\"CAR\"</span> is OPEN; <strong>saving IN/OUT</strong> requires Admin login.",
+              "<strong>Stock Color:</strong> ≤0 <span style='color:#DC2626;font-weight:700;'>red</span> / &lt;50 <span style='color:#D97706;font-weight:700;'>orange</span> / ≥50 <span style='color:#16A34A;font-weight:700;'>green</span>.",
+              "<strong>3-Phase Commit:</strong> Writes <span class='guide-code'>[APPLYING]</span> in <span class='guide-code'>History</span> → updates non-formula Col N → clears tag, protecting against retries and double deductions."
+            ]
+          },
+          {
+            id: "g_bom",
+            badge: "7. ADMIN",
+            badgeClass: "guide-badge-admin",
+            title: "BOM (Bill of Materials Entry)",
+            bullets: [
+              "Selects Model, Division, Type, Unit, and 1 of 7 seat positions (FRT CUSH LH ~ REAR BACK RH), uploads photo (<strong>1920px / JPEG 78%</strong>) to Drive, and writes to <span class='guide-code'>{Model}</span> and <span class='guide-code'>BOM_TxLog</span>.",
+              "Note: Sewing auto-deduction reads <span class='guide-code'>{Model}_BOM</span> (falling back to <span class='guide-code'>{Model}</span>)."
+            ]
+          },
+          {
+            id: "g_setting",
+            badge: "8. ADMIN",
+            badgeClass: "guide-badge-admin",
+            title: "Setting (Admin Accounts & Web Updates)",
+            bullets: [
+              "Verified via <span class='guide-code'>AdminAuth.gs</span> against <span class='guide-code'>Main / Normal</span> sheets (Row 3+, B=ID, C=PW). MAIN can register Normal Admins and reset passwords; NORMAL can change only their own password.",
+              "Web updates apply by replacing <span class='guide-code'>index.html</span> on hosting (no APK updater)."
+            ]
+          },
+          {
+            id: "g_safety",
+            badge: "SAFETY",
+            badgeClass: "guide-badge-safety",
+            title: "Data Integrity & Web Tips",
+            bullets: [
+              "<strong>Idempotent TxIDs:</strong> Save buttons disable while submitting; retries reuse the same <span class='guide-code'>TxID</span> from <span class='guide-code'>localStorage</span> so entries apply once.",
+              "<strong>Formula Protection:</strong> Formula cells in Inventory <span class='guide-code'>Col N</span> and Master <span class='guide-code'>Col AL</span> are never overwritten.",
+              "<strong>REVIEW Status:</strong> If manual sheet edits conflict during recovery of an interrupted Sewing plan, it flips to <span class='guide-code'>REVIEW</span>—check sheet stock manually first.",
+              "<strong>Avoid Clearing Site Data:</strong> Session, retry queue (<span class='guide-code'>aap_maint_queue</span>), and pending TxIDs are stored per browser. Finish any pending sync before clearing cache.",
+              "<strong>HTTPS for Camera:</strong> Barcode scanning requires <span class='guide-code'>https://</span> and browser camera permission."
+            ]
+          }
+        ]
+      };
+    }
+
+    function openGuideModal(initialLang = null) {
+      let currentLang = initialLang || (isRu() ? "ru" : "ko");
+
+      function renderGuide() {
+        const g = getGuideData(currentLang);
+        const cardsHtml = g.cards.map(c => `
+          <div class="guide-card" id="${c.id}">
+            <div class="guide-card-head">
+              <span class="guide-badge ${c.badgeClass}">${c.badge}</span>
+              <div class="guide-card-title">${c.title}</div>
+            </div>
+            ${c.customHtml ? c.customHtml : `<ul class="guide-bullets">${c.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`}
+          </div>
+        `).join("");
+
+        showModal(g.title, `
+          <div class="guide-subtitle">${g.subtitle}</div>
+          <div class="guide-tabs">
+            <button class="guide-tab-btn ${currentLang === "ko" ? "active" : ""}" data-glang="ko">한국어</button>
+            <button class="guide-tab-btn ${currentLang === "en" ? "active" : ""}" data-glang="en">ENGLISH</button>
+            <button class="guide-tab-btn ${currentLang === "ru" ? "active" : ""}" data-glang="ru">РУССКИЙ</button>
+          </div>
+          <div class="guide-jump-row">
+            <button class="guide-jump-btn" data-gjump="g_common">📖 ${g.jumpAll}</button>
+            <button class="guide-jump-btn" data-gjump="g_data_map">🔗 ${g.jumpData}</button>
+            <button class="guide-jump-btn" data-gjump="g_safety">🛡️ ${g.jumpSafety}</button>
+          </div>
+          <div class="guide-scroll" id="guideScrollArea">${cardsHtml}</div>
+          <div class="guide-footer">
+            <button class="guide-footer-hide" id="btnGuideHideToday">${g.hideToday}</button>
+            <button class="guide-footer-close" id="btnGuideClose">${g.close}</button>
+          </div>
+        `, "modal-box-guide");
+
+        document.querySelectorAll("[data-glang]").forEach(btn => {
+          btn.onclick = () => {
+            currentLang = btn.getAttribute("data-glang");
+            renderGuide();
+          };
+        });
+
+        const scrollArea = document.getElementById("guideScrollArea");
+        document.querySelectorAll("[data-gjump]").forEach(btn => {
+          btn.onclick = () => {
+            const targetId = btn.getAttribute("data-gjump");
+            const el = document.getElementById(targetId);
+            if (el && scrollArea) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          };
+        });
+
+        document.getElementById("btnGuideHideToday").onclick = () => {
+          localStorage.setItem(GUIDE_HIDE_KEY, todayStr());
+          closeModal();
+        };
+        document.getElementById("btnGuideClose").onclick = closeModal;
+        if (scrollArea) scrollArea.scrollTop = 0;
+      }
+
+      renderGuide();
     }
 
     // =========================================================================
@@ -1512,6 +2588,12 @@
     async function initProduction() {
       document.getElementById("prodPlanDate").value = todayStr();
       document.getElementById("prodActualDate").value = todayStr();
+      if (!state.prodSelectedDate) {
+        state.prodSelectedDate = todayStr();
+      }
+      document.getElementById("prodProgDate").value = state.prodSelectedDate;
+      updateProdSubHint();
+
       if (state.userId) {
         document.getElementById("prodPlanRemarks").value = state.userId;
         document.getElementById("prodActualRemarks").value = state.userId;
@@ -1526,17 +2608,14 @@
         document.getElementById("prodPlanProcess").onchange = updatePlanHint;
         document.getElementById("prodPlanModel").onchange = () => fillDivSelect("prodPlanDiv", state.prodDivMap, document.getElementById("prodPlanModel").value);
         document.getElementById("prodActualModel").onchange = () => fillDivSelect("prodActualDiv", state.prodDivMap, document.getElementById("prodActualModel").value);
-        document.getElementById("prodProgProcess").onchange = renderProdProgress;
-        document.getElementById("prodProgModel").onchange = renderProdProgress;
 
-        document.querySelectorAll("[data-period]").forEach(btn => {
-          btn.onclick = () => {
-            document.querySelectorAll("[data-period]").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            state.prodPeriod = Number(btn.getAttribute("data-period"));
-            loadProdProgress();
-          };
-        });
+        document.getElementById("prodProgDate").onchange = (e) => {
+          state.prodSelectedDate = e.target.value || todayStr();
+          document.getElementById("prodProgDate").value = state.prodSelectedDate;
+          updateProdSubHint();
+          loadProdProgress();
+        };
+        document.getElementById("prodProgModel").onchange = renderProdProgress;
 
         document.getElementById("btnSavePlan").onclick = saveProdPlan;
         document.getElementById("btnSaveActual").onclick = saveProdActual;
@@ -1550,12 +2629,23 @@
         if (res.status === "ok") {
           state.prodDivMap = res.divisionsByModel || {};
           const models = res.models || [];
+          const prevProgModel = document.getElementById("prodProgModel").value;
+
           fillSelect("prodPlanModel", models);
           fillDivSelect("prodPlanDiv", state.prodDivMap, models[0]);
           fillSelect("prodActualModel", models);
           fillDivSelect("prodActualDiv", state.prodDivMap, models[0]);
-          fillSelect("prodProgModel", [msg("All Models", "Все модели"), ...models], true);
-          st.textContent = msg(`Loaded ${models.length} models`, `Загружено моделей: ${models.length}`);
+          fillSelect("prodProgModel", [msg("TOTAL", "ИТОГО"), ...models], true);
+
+          if (prevProgModel && models.includes(prevProgModel)) {
+            document.getElementById("prodProgModel").value = prevProgModel;
+          }
+          renderProdProgress();
+          if (!document.getElementById("secProdProgress").classList.contains("hidden")) {
+            loadProdProgress();
+          } else {
+            st.textContent = msg(`Loaded ${models.length} models`, `Загружено моделей: ${models.length}`);
+          }
         } else {
           st.textContent = res.message || "Error loading options";
         }
@@ -1578,6 +2668,15 @@
       document.getElementById("tvPlanHint").textContent = isSew
         ? msg("* Sewing plan auto-deducts SUB parts based on BOM Usage.", "* План пошива автоматически списывает детали SUB по нормам BOM.")
         : msg("* Cutting plan records target qty only (no stock deduction).", "* План раскроя фиксирует только плановое кол-во.");
+    }
+
+    function updateProdSubHint() {
+      const targetDate = state.prodSelectedDate || todayStr();
+      const monthStart = targetDate.slice(0, 8) + "01";
+      document.getElementById("tvProdSubHint").textContent = msg(
+        `Sewing Only  •  Monthly: ${monthStart} ~ ${targetDate}`,
+        `Только пошив (Sewing)  •  Месяц: ${monthStart} ~ ${targetDate}`
+      );
     }
 
     async function saveProdPlan() {
@@ -1667,65 +2766,92 @@
     }
 
     async function loadProdProgress() {
-      const st = document.getElementById("tvProdStatus");
-      st.textContent = msg("Loading progress...", "Загрузка прогресса...");
-      let startDate = "", endDate = "";
-      const now = new Date();
-      const fmt = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const seq = ++state.prodLoadSeq;
+      const targetDate = state.prodSelectedDate || todayStr();
+      const monthStart = targetDate.slice(0, 8) + "01";
+      updateProdSubHint();
 
-      if (state.prodPeriod === 1) {
-        startDate = endDate = fmt(now);
-      } else if (state.prodPeriod === 2) {
-        const day = now.getDay() || 7;
-        const mon = new Date(now);
-        mon.setDate(now.getDate() - day + 1);
-        const sun = new Date(mon);
-        sun.setDate(mon.getDate() + 6);
-        startDate = fmt(mon);
-        endDate = fmt(sun);
-      } else if (state.prodPeriod === 3) {
-        startDate = fmt(new Date(now.getFullYear(), now.getMonth(), 1));
-        endDate = fmt(new Date(now.getFullYear(), now.getMonth() + 1, 0));
-      }
+      const st = document.getElementById("tvProdStatus");
+      st.textContent = msg(
+        `Loading Sewing progress (${targetDate})...`,
+        `Загрузка прогресса пошива (${targetDate})...`
+      );
 
       try {
-        const url = `${API.INVENTORY}?module=production&action=summary&startDate=${startDate}&endDate=${endDate}`;
-        const res = await getGas(url);
-        if (res.status === "ok") {
-          state.prodProgressItems = res.items || [];
-          renderProdProgress();
-          st.textContent = `Loaded ${state.prodProgressItems.length} records`;
+        const dailyUrl = `${API.INVENTORY}?module=production&action=summary&startDate=${encodeURIComponent(targetDate)}&endDate=${encodeURIComponent(targetDate)}`;
+        const monthlyUrl = `${API.INVENTORY}?module=production&action=summary&startDate=${encodeURIComponent(monthStart)}&endDate=${encodeURIComponent(targetDate)}`;
+        const [dailyRes, monthlyRes] = await Promise.all([getGas(dailyUrl), getGas(monthlyUrl)]);
+
+        if (seq !== state.prodLoadSeq) return;
+        if (dailyRes.status !== "ok" || monthlyRes.status !== "ok") {
+          st.textContent = dailyRes.message || monthlyRes.message || "Load failed";
+          return;
         }
+
+        state.prodDailyItems = dailyRes.items || [];
+        state.prodMonthlyItems = monthlyRes.items || [];
+        renderProdProgress();
+
+        const sel = document.getElementById("prodProgModel");
+        const modelLabel = sel.value ? sel.value : msg("TOTAL", "ИТОГО");
+        st.textContent = msg(
+          `Sewing Updated (${targetDate} | ${modelLabel})`,
+          `Обновлено: Пошив (${targetDate} | ${modelLabel})`
+        );
       } catch (e) {
+        if (seq !== state.prodLoadSeq) return;
         st.textContent = "Load failed: " + e.message;
       }
     }
 
+    function aggregateSewingItems(items, selectedModel) {
+      let plan = 0;
+      let actual = 0;
+      items.forEach(i => {
+        if (String(i.process || "").toUpperCase() !== "SEWING") return;
+        if (selectedModel && String(i.model || "").toUpperCase() !== selectedModel.toUpperCase()) return;
+        plan += Number(i.planQty || 0);
+        actual += Number(i.actualQty || 0);
+      });
+      const rate = plan > 0 ? Math.round((actual / plan) * 1000) / 10 : 0;
+      return { plan, actual, rate };
+    }
+
+    function applyDashCard(prefix, data) {
+      const maxVal = Math.max(data.plan, data.actual, 1);
+      const planPct = data.plan > 0 ? Math.min(Math.max((data.plan / maxVal) * 100, 0), 100) : 0;
+      const actualPct = data.actual > 0 ? Math.min(Math.max((data.actual / maxVal) * 100, 0), 100) : 0;
+      const ratePct = Math.min(Math.max(data.rate, 0), 100);
+
+      const actualColor = (data.plan > 0 && data.actual >= data.plan) ? "#10B981" : "#0EA5E9";
+      const rateColor = data.rate >= 100 ? "#16A34A" : (data.rate >= 80 ? "#0284C7" : (data.rate >= 50 ? "#D97706" : "#DC2626"));
+
+      const bPlan = document.getElementById(`bar${prefix}Plan`);
+      const bAct = document.getElementById(`bar${prefix}Actual`);
+      const bRate = document.getElementById(`bar${prefix}Rate`);
+
+      bPlan.style.width = `${planPct}%`;
+      bPlan.style.background = "#3B82F6";
+
+      bAct.style.width = `${actualPct}%`;
+      bAct.style.background = actualColor;
+
+      bRate.style.width = `${ratePct}%`;
+      bRate.style.background = rateColor;
+
+      document.getElementById(`val${prefix}Plan`).textContent = `${data.plan.toLocaleString("en-US")} EA`;
+      document.getElementById(`val${prefix}Actual`).textContent = `${data.actual.toLocaleString("en-US")} EA`;
+      const rateEl = document.getElementById(`val${prefix}Rate`);
+      rateEl.textContent = Number.isInteger(data.rate) ? `${data.rate}%` : `${data.rate.toFixed(1)}%`;
+      rateEl.style.color = rateColor;
+    }
+
     function renderProdProgress() {
-      const proc = document.getElementById("prodProgProcess").value;
-      const model = document.getElementById("prodProgModel").value;
-      const container = document.getElementById("prodProgressList");
-      const list = state.prodProgressItems.filter(i => (!proc || i.process === proc) && (!model || i.model === model));
-
-      if (!list.length) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:#64748B;">${msg("No records found.", "Записи не найдены.")}</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(i => {
-        const color = i.progressRate >= 100 ? "#16A34A" : (i.progressRate >= 50 ? "#D97706" : "#DC2626");
-        const pct = Math.min(Math.max(i.progressRate, 0), 100);
-        return `
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; font-weight:800;">
-              <span>[${escapeHtml(i.process)}] ${escapeHtml(i.model)} - ${escapeHtml(i.division)}</span>
-              <span style="color:${color};">${i.progressRate}%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${color};"></div></div>
-            <div style="font-size:13px; color:#475569;">Plan: <strong>${i.planQty}</strong> | Actual: <strong>${i.actualQty}</strong> | Remain: <strong>${i.remainQty}</strong></div>
-          </div>
-        `;
-      }).join("");
+      const selectedModel = document.getElementById("prodProgModel").value;
+      const dailyData = aggregateSewingItems(state.prodDailyItems, selectedModel);
+      const monthlyData = aggregateSewingItems(state.prodMonthlyItems, selectedModel);
+      applyDashCard("Daily", dailyData);
+      applyDashCard("Monthly", monthlyData);
     }
 
     function openVoidModal() {
@@ -1789,7 +2915,12 @@
           module: "void", category, targetTxId, admin: state.userId, reason: reason.trim()
         });
         alert(res.message || res.status);
-        if (res.status === "ok") closeModal();
+        if (res.status === "ok") {
+          closeModal();
+          if (state.currentView === "Production" && !document.getElementById("secProdProgress").classList.contains("hidden")) {
+            loadProdProgress();
+          }
+        }
       } catch (e) {
         alert("Void failed: " + e.message);
       }
@@ -2474,7 +3605,7 @@
     }
 
     document.getElementById("btnHome").onclick = () => navigateTo("Home");
-    document.getElementById("btnHelp").onclick = openGuideModal;
+    document.getElementById("btnHelp").onclick = () => openGuideModal();
     document.getElementById("btnCloseModal").onclick = closeModal;
     document.getElementById("btnQuickAdmin").onclick = openAdminModal;
 
@@ -2508,6 +3639,7 @@
 
     // Boot
     renderHome();
+    showGuideIfNeeded();
   </script>
 </body>
 </html>
